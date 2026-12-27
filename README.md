@@ -1,73 +1,88 @@
-# UI Design Guide · 界面设计指南
+# 界面设计指南 · UI Design Guide
 
-以搜索和分类浏览为入口的前端 UI 资源门户。面向设计新手与开发者，帮助选择灵感网站、工具、素材、案例和 Agent Skills。
+**[打开 design.chricai.com](https://design.chricai.com/)** · [最新收录](https://design.chricai.com/?sort=newest#library) · [看网站截图](https://design.chricai.com/?view=shots#library) · [X 近期热门](https://design.chricai.com/#featured)
 
-**[立即打开界面设计指南 →](https://chrichuang218.github.io/awesome-ui-design/)**
+把 96 个设计资源摊成一把色卡扇。找灵感时，滑过扇面预览网站。准备动手时，按用途、技术栈和费用筛选，选出最多三项并排比较。
 
-A curated guide to UI design resources and AI skills. Find the right inspiration, tools, and workflow for your next interface.
+Explore 96 UI design resources and AI skills. Browse by color, preview sites, and compare tools for your next project.
 
-[![界面设计指南首页](docs/home-preview.png)](https://chrichuang218.github.io/awesome-ui-design/)
+<a href="https://design.chricai.com/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/home-mobile.png">
+    <img src="docs/home-preview.png" alt="界面设计指南首页，96 张资源色卡按色相展开，中央显示当前选中的 UI SDK">
+  </picture>
+</a>
+
+## v0.5.0 更新
+
+- **换一种方式挑资源。** 桌面端用鼠标扫过色卡，手机上拖动扇面，键盘用方向键切换、回车查看。日光、暖灯、关灯三种模式可随时切换。
+- **新增 17 项，目录从 79 项增至 96 项。** 社区推荐的 [Refto Explore](https://design.chricai.com/resources/r80.html) 和 [PDFFields 配色生成器](https://design.chricai.com/resources/r81.html) 已收录，另外 15 项来自 X。
+- **看得见热度，也能追到原帖。** 本期从 133 个设计相关账号中筛选了 2026 年 10 月 31 日至 12 月 24 日发布的资源。入选帖在 12 月 27 日采集时均超过 1,000 赞。数据只覆盖本次样本，详见[原帖和核验记录](docs/x-hot-2026-12.md)。
+
+## 按任务找资源
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 用免费工具做第一版界面 | [独立开发者的免费设计工具箱](https://design.chricai.com/collections/free-design-kit.html) |
+| 给 React 页面加动效 | [React 界面与动效资源](https://design.chricai.com/collections/react-motion.html) |
+| 为前端项目选 Skill | [前端设计 Skills 清单](https://design.chricai.com/collections/design-skills.html) |
+| 让 Agent 参与设计、实现和检查 | [和 Agent 一起做界面](https://design.chricai.com/collections/design-with-agents.html) |
+| 从 15 个热门资源里先看 8 个 | [X 热门设计资源精选](https://design.chricai.com/collections/x-hot-2026-12.html) |
+
+按 <kbd>/</kbd> 开始搜索。试试[免费 React 动效组件](https://design.chricai.com/?category=assets&use=motion&stack=react&price=free#library)，把地址发给同事就能分享同一组筛选条件。71 项资源配有网站截图，其余保留色卡和文字介绍。
+
+还没确定从哪里开始？在[怎么选](https://design.chricai.com/#guide)里选一项任务，按三步路线浏览，或复制提示词交给 AI。每个专题也可以复制为 Markdown 清单。
 
 ## 本地使用
 
-需要 Node.js 20.19+ 或 22.12+。
+使用 Node.js 20.19+ 或 22.12+。普通开发和构建只需安装锁文件中的依赖。
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-打开终端显示的本地网址。`npm run build` 构建到 `dist/`，`npm run preview` 预览构建结果。
+打开终端显示的本地网址。无需账号、数据库或 API 密钥。
 
-## 功能
-
-- 四种任务引导：找灵感、开始设计、改善现有 UI、交互动效。
-- 寻找灵感与开始设计可直接选择产品界面、落地页或作品集；改善界面与交互动效直接提供三步路线。
-- 设计网站与 Skill / 套件的搜索、分类、排序、分页；支持“最新收录”，数量由资源数据自动计算。
-- 按用途、技术栈、费用组合筛选，条件随 URL 保存；费用未核实的资源明确标注。
-- 每项资源有独立静态详情页，包含官方入口、费用与许可依据、同类替代和配套资源；保留快速预览与最多三项对比。
-- 三个编辑专题：免费设计工具箱、React 界面与动效、前端设计 Skills；支持复制 Markdown 清单与分享链接。
-- 生成可复制的 AI 使用提示；复制权限不足时提供手动复制。
-- 搜索、排序与推荐条件记录在 URL，便于分享与刷新；无账号、无后台。
-- 首页参考 TOOOLS.design：浮动导航、分类入口、图文推荐与资源卡片；保留搜索、对比、任务指南、键盘操作与减少动态效果适配。
-
-页面改造的来源与有意差异见 `docs/toools-reference/README.md`。网站通过 GitHub Pages 发布。
-
-## 数据维护
-
-- `src/resources.js` 是目录数据；每项包括稳定 id、名称、类型、描述、URL、来源与注意事项。
-- `src/catalog.js` 是编辑推荐路线与搜索逻辑。
-- `src/portal-data.js` 维护用途、技术栈、已核实的费用与许可、资源关联和专题；核验依据见 `docs/portal-metadata.md`。新增资源时需同步补充元数据，未知费用标为 `unknown`。
-- `src/portal-pages.js` 在开发与构建时使用同一模板生成 `resources/<id>.html` 和 `collections/<id>.html`，正文无需 JavaScript 即可阅读；复制按钮不可用时提供手动复制。
-- `src/resource-icons.js` 对应本地图标，来源与文件哈希记录在 `docs/resource-icons.json`；GitHub 条目使用仓库作者头像，缺失或加载失败时自动显示名称字标。
-- `docs/resource-research.md` 保存历史 Linux.do 整理，`docs/x-resource-research.md` 保存 X / Twitter 推荐及官方核验；页面不展示社区出处，构建产物不包含这些文档。
-- 2026-09-26 新增 13 项 X / Twitter 来源资源，共 79 项；新增项已核验原帖或 X 官方嵌入正文及官网，未重新核验全部历史外站。请以官方最新说明为准。条目不代表排名或质量保证。
-- 网站和 Skill 是不同记录，即使属于同一产品也分别呈现。条目数量不等于不同产品的数量。
-- 添加资源时保留第一方链接和具体社区来源（Linux.do 主题或 X / Twitter 原帖）；在研究记录中区分第三方推荐与作者自荐，不编造安装量、评分、价格或实测体验。按收录顺序追加数据，以保持“最新收录”排序。
-
-## 验证
+## 构建与验证
 
 ```sh
 npm test
 npm run build
 npm run test:browser
+npm run preview
 ```
 
-浏览器测试自动启动生产预览，优先使用本机 Chrome；未安装 Chrome 时可执行 `npx playwright install chromium` 并设 `PW_BROWSER=chromium` 后运行。覆盖搜索、筛选、推荐、对比、弹窗、复制与移动端布局。截图写入 `test-results/`。
+浏览器测试默认使用本机 Chrome，截图保存在 `test-results/`。没有 Chrome 时，运行 `npx playwright install chromium` 并设置环境变量 `PW_BROWSER=chromium`。指定 `SITE_URL=https://design.chricai.com/` 可直接验证正式站，指定 `SITE_BASE=/awesome-ui-design/` 可在本地验证 GitHub Pages 子路径。
 
-## GitHub 首页与发布
+v0.5.0 通过了 11 项数据与页面测试和 18 项线上 Chrome 检查，覆盖 96 个详情页、5 个专题、键盘操作、模拟触屏、窄屏布局和关闭 JavaScript 后的浏览。
 
-仓库：[chrichuang218/awesome-ui-design](https://github.com/chrichuang218/awesome-ui-design)
+## 部署
 
-在线指南：[chrichuang218.github.io/awesome-ui-design](https://chrichuang218.github.io/awesome-ui-design/)
+将 `dist/` 中的文件发布到 HTTPS 站点根目录。首页、详情页和专题页均有静态正文。不存在的路径应返回 HTTP 404，并显示 `404.html`。详见 [Nginx 和 Caddy 配置示例](docs/deploy.md)。
 
-GitHub 仓库主页展示本 README，点击上方入口或截图即可打开交互指南。网页通过 GitHub Pages 托管，无需额外服务器。
+仓库保留 [Deploy Pages 工作流](.github/workflows/pages.yml)，需要手动触发。自托管站点与 GitHub Pages 分别发布。
 
-维护者更新代码并推送后，在 Actions 中手动运行 `Deploy Pages` 工作流，测试与构建通过后部署 `dist/`。Pages 的 Source 使用 GitHub Actions。本项目使用相对资源路径，支持仓库子路径。
+## 数据维护
+
+欢迎[提交资源或反馈问题](https://github.com/chrichuang218/awesome-ui-design/issues)。请附官网、适用场景和免费范围，如果是自己的作品也请注明。
+
+| 要更新的内容 | 文件与约定 |
+| --- | --- |
+| 资源和出处 | 在 [resources.js](src/resources.js) 末尾追加，保留既有 ID。附第一方链接和社区原帖，区分作者自荐与第三方推荐。 |
+| 费用、许可与专题 | 在 [portal-data.js](src/portal-data.js) 补充用途、技术栈、依据、替代资源和专题。未核实的价格标为 `unknown`。 |
+| 色卡和素材 | [colors.js](src/colors.js) 设置颜色，[resource-icons.js](src/resource-icons.js) 和 [resource-shots.js](src/resource-shots.js) 记录本地图标与截图。 |
+| 热度数据 | [x-heat.js](src/x-heat.js) 与[采集记录](docs/x-hot-2026-12.json)对应。更新时整批重采，注明日期。 |
+| 搜索与推荐 | [catalog.js](src/catalog.js) 管理筛选、路线和提示词。[install.js](src/install.js) 只收录作者明确给出的安装命令。 |
+| 静态页面 | [render.js](src/render.js) 和 [portal-pages.js](src/portal-pages.js) 生成页面、站点地图和 404 页。 |
+
+可选的素材处理脚本包括[截图压缩](scripts/shots.mjs)和[字体子集生成](scripts/subset-fonts.py)。所需工具及参数见脚本开头。
+
+[Linux.do 汇总](docs/resource-research.md) · [X 推荐（2026-09）](docs/x-resource-research.md) · [X 近期热门（2026-12）](docs/x-hot-2026-12.md) · [费用与标注口径](docs/portal-metadata.md)
 
 ## 授权与来源
 
-本站代码采用 MIT License。资源链接及描述用于索引，第三方网站、商标、素材与 Skill 的许可由各自作者决定。完整来源见 `docs/resource-research.md` 与 `docs/x-resource-research.md`。
+本站代码采用 MIT License。站内字体为 Mona Sans 与 Noto Sans SC 的改名子集，采用 SIL OFL 1.1，许可文件在 `public/fonts/`。资源链接、截图与描述用于索引，第三方网站、商标、素材与 Skill 的权利归各自所有者。
 
 ## 致谢
 

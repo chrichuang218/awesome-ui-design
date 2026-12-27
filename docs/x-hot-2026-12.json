@@ -1,0 +1,314 @@
+{
+  "capturedAt": "2026-12-27",
+  "method": "FxTwitter 公开接口 https://api.fxtwitter.com/i/status/{id}，读取单条帖子的公开字段；互动数字会随时间变化。",
+  "items": [
+    {
+      "resource": "r63",
+      "name": "Emil Kowalski Design Engineering Skills",
+      "post": "https://x.com/emilkowalski/status/2128144147479708045",
+      "author": "Emil Kowalski",
+      "handle": "emilkowalski",
+      "postedAt": "2026-12-02T15:07:58.000Z",
+      "capturedAt": "2026-12-27T14:32:56.241Z",
+      "likes": 3781,
+      "reposts": 138,
+      "replies": 67,
+      "bookmarks": 3961,
+      "views": 205692,
+      "text": "New skill: /fix-layout-shift\n\nFinds and fixes content that jumps, which we all know is incredibly annoying.\n\nThis is based on the prompt I shared yesterday, just expanded a bit further.\n\nRun it on the whole app every now and then, you'll love it.",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r63",
+      "name": "Emil Kowalski Design Engineering Skills",
+      "post": "https://x.com/emilkowalski/status/2133541558259515411",
+      "author": "Emil Kowalski",
+      "handle": "emilkowalski",
+      "postedAt": "2026-12-17T12:35:21.000Z",
+      "capturedAt": "2026-12-27T14:32:55.927Z",
+      "likes": 4186,
+      "reposts": 146,
+      "replies": 79,
+      "bookmarks": 4790,
+      "views": 165013,
+      "text": "New skill: /ui-research\n\nAs the models get better at implementation, it's time to take care of the more difficult problems: what to build in the first place.\n\nThis skill researches a problem area for you, looks at the existing patterns, and help you make an informed decision.",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r82",
+      "name": "Skullet",
+      "post": "https://x.com/lochieaxon/status/2116519949799960590",
+      "author": "Lochie Axon",
+      "handle": "lochieaxon",
+      "postedAt": "2026-10-31T13:17:33.000Z",
+      "capturedAt": "2026-12-27T14:32:53.642Z",
+      "likes": 2297,
+      "reposts": 96,
+      "replies": 95,
+      "bookmarks": 2601,
+      "views": 170795,
+      "text": "Introducing Skullet 💀\n\nLoading states without hand-drawn placeholders or layout shift. Skullet measures your components and draws their skeletons for you.\n\nWrap your component with <Skeleton> and you're done.\n\nHappy Halloween! 🎃\n→ https://skullet.lochie.me",
+      "officialLinksInPost": [
+        "https://skullet.lochie.me"
+      ]
+    },
+    {
+      "resource": "r83",
+      "name": "Fontzz",
+      "post": "https://x.com/nutlope/status/2117283561019515097",
+      "author": "Hassan",
+      "handle": "nutlope",
+      "postedAt": "2026-11-02T15:51:52.000Z",
+      "capturedAt": "2026-12-27T14:32:53.769Z",
+      "likes": 1975,
+      "reposts": 114,
+      "replies": 68,
+      "bookmarks": 1809,
+      "views": 76823,
+      "text": "Introducing Fontzz!\n\nA collection of 36 new open source fonts.\n\nFree, open source, & available today!",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r84",
+      "name": "Interfaces",
+      "post": "https://x.com/jakubkrehel/status/2125640198255972678",
+      "author": "Jakub Krehel",
+      "handle": "jakubkrehel",
+      "postedAt": "2026-11-25T17:18:10.000Z",
+      "capturedAt": "2026-12-27T14:32:54.927Z",
+      "likes": 1494,
+      "reposts": 39,
+      "replies": 55,
+      "bookmarks": 2159,
+      "views": 85842,
+      "text": "Introducing a new Interfaces issue:\n\nBuilding an agent-first design system\n\nIt comes with a set of lint rules and two Interfaces-exclusive skills that help you set up your design system for agents.\n \n https://interfaces.dev/",
+      "officialLinksInPost": [
+        "https://interfaces.dev/"
+      ]
+    },
+    {
+      "resource": "r85",
+      "name": "UI SDK",
+      "post": "https://x.com/shadcn/status/2126032449582813307",
+      "author": "shadcn",
+      "handle": "shadcn",
+      "postedAt": "2026-11-26T19:16:50.000Z",
+      "capturedAt": "2026-12-27T14:32:53.693Z",
+      "likes": 3393,
+      "reposts": 196,
+      "replies": 136,
+      "bookmarks": 2972,
+      "views": 272977,
+      "text": "Alright, let's talk about shadcn/ui, Base UI and why we're building UI SDK.",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r86",
+      "name": "Anime.js 编辑器",
+      "post": "https://x.com/JulianGarnier/status/2127813577386156501",
+      "author": "Julian Garnier",
+      "handle": "JulianGarnier",
+      "postedAt": "2026-12-01T17:14:24.000Z",
+      "capturedAt": "2026-12-27T14:32:52.647Z",
+      "likes": 6753,
+      "reposts": 676,
+      "replies": 226,
+      "bookmarks": 5522,
+      "views": 251804,
+      "text": "After a year in the making, I'm very happy to finally release Anime.js v5, a visual animation editor for the web:\n\n✏️ Edit live in the browser\n💾 Save changes directly to your code\n🔸 Keyframes\n🌐 3D transforms\n🔀 Compare versions\n✨ And so much more!\n\n→ https://animejs.com/editor",
+      "officialLinksInPost": [
+        "https://animejs.com/editor"
+      ]
+    },
+    {
+      "resource": "r87",
+      "name": "ibelick/skills",
+      "post": "https://x.com/Ibelick/status/2128766346716500384",
+      "author": "Ibelick",
+      "handle": "Ibelick",
+      "postedAt": "2026-12-04T08:20:22.000Z",
+      "capturedAt": "2026-12-27T14:32:52.801Z",
+      "likes": 10064,
+      "reposts": 538,
+      "replies": 253,
+      "bookmarks": 20336,
+      "views": 1050527,
+      "text": "new skill: extract-taste.\n\nit takes a visual reference and recreates its design language on a canvas: typography, components, layouts, motion, etc.\n\nhere I tried it with the iphone duo and spacexsi sites and the life of pablo album cover. it works with anything visual.\n\nit's a nice way to study how things you like are designed, or just let your agent study them",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r87",
+      "name": "ibelick/skills",
+      "post": "https://x.com/Ibelick/status/2134969349278404856",
+      "author": "Ibelick",
+      "handle": "Ibelick",
+      "postedAt": "2026-12-21T11:08:53.000Z",
+      "capturedAt": "2026-12-27T14:32:52.619Z",
+      "likes": 3094,
+      "reposts": 155,
+      "replies": 70,
+      "bookmarks": 3490,
+      "views": 110466,
+      "text": "I made a new skill: find-references.\n\ngive it an image, a piece of UI or anything visual and it searches the web for visual references, finding connections across different fields.",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r88",
+      "name": "Tango",
+      "post": "https://x.com/heyadam/status/2128973118119301403",
+      "author": "Adam Presson",
+      "handle": "heyadam",
+      "postedAt": "2026-12-04T22:02:00.000Z",
+      "capturedAt": "2026-12-27T14:32:54.763Z",
+      "likes": 1285,
+      "reposts": 77,
+      "replies": 48,
+      "bookmarks": 1661,
+      "views": 75382,
+      "text": "i’m building an open source design tool that lets you rapidly explore UI ideas, directly design alongside agents, and mirror to your iphone.\n\ni’ve worked on node based design tools for a long time and this is a bit of a love letter to them. \n\nd/l here: https://github.com/heyadam/tango￼",
+      "officialLinksInPost": [
+        "https://github.com/heyadam/tango"
+      ]
+    },
+    {
+      "resource": "r89",
+      "name": "AI for UI Prompts",
+      "post": "https://x.com/emilkowalski/status/2132451577638044081",
+      "author": "Emil Kowalski",
+      "handle": "emilkowalski",
+      "postedAt": "2026-12-14T12:24:09.000Z",
+      "capturedAt": "2026-12-27T14:32:53.746Z",
+      "likes": 2659,
+      "reposts": 130,
+      "replies": 35,
+      "bookmarks": 4362,
+      "views": 145769,
+      "text": "Made a page with my favorite prompt you can send to your agents. \nThere are 17 of them, just the ones I really like. \n\nhttps://aiforui.dev/prompts",
+      "officialLinksInPost": [
+        "https://aiforui.dev/prompts"
+      ]
+    },
+    {
+      "resource": "r90",
+      "name": "Paper",
+      "post": "https://x.com/stephenhaney/status/2132886764851462572",
+      "author": "Stephen Haney",
+      "handle": "stephenhaney",
+      "postedAt": "2026-12-15T17:13:26.000Z",
+      "capturedAt": "2026-12-27T14:32:53.948Z",
+      "likes": 2731,
+      "reposts": 149,
+      "replies": 258,
+      "bookmarks": 1608,
+      "views": 404603,
+      "text": "I have big news to share: @paper components just launched!\n\nComponents:\n🪴 Sync real code\n🌿 Intuitive slots\n🍀 Overrides\n\nWe've re-designed components to be agent-native: the exploration of design with the power of code.\n\n🌿 Come grow your design system in Paper 🌱",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r91",
+      "name": "DialKit",
+      "post": "https://x.com/joshpuckett/status/2132840248061358099",
+      "author": "Josh Puckett",
+      "handle": "joshpuckett",
+      "postedAt": "2026-12-15T14:08:36.000Z",
+      "capturedAt": "2026-12-27T14:32:53.768Z",
+      "likes": 1914,
+      "reposts": 82,
+      "replies": 113,
+      "bookmarks": 1413,
+      "views": 74047,
+      "text": "Excited to share DialKit 3.0\n\nRedesigned and rebuilt to be faster, more capable, and more fun than ever.\n\n9 new control types, shuffle, reset, path editing, save your changes to code without a prompt, and so much more. Enjoy!\n\nhttps://dialkit.dev",
+      "officialLinksInPost": [
+        "https://dialkit.dev"
+      ]
+    },
+    {
+      "resource": "r92",
+      "name": "ruido",
+      "post": "https://x.com/anahoward/status/2133977911044800852",
+      "author": "Ana",
+      "handle": "anahoward",
+      "postedAt": "2026-12-18T17:29:16.000Z",
+      "capturedAt": "2026-12-27T14:32:54.982Z",
+      "likes": 1150,
+      "reposts": 51,
+      "replies": 82,
+      "bookmarks": 1017,
+      "views": 36679,
+      "text": "introducing ruido\n\ninteraction sounds, built from layers\n- zero dependencies\n- no audio files\n- make your own in the playground\n\neach cue has three emphases. subtle, normal, strong: not just louder, a different arrangement of layers\n\nhttps://ruido.ana.sh",
+      "officialLinksInPost": [
+        "https://ruido.ana.sh"
+      ]
+    },
+    {
+      "resource": "r93",
+      "name": "Geist Mono Highlight",
+      "post": "https://x.com/shuding/status/2135014212271550877",
+      "author": "Shu Ding",
+      "handle": "shuding",
+      "postedAt": "2026-12-21T14:07:09.000Z",
+      "capturedAt": "2026-12-27T14:32:52.561Z",
+      "likes": 4426,
+      "reposts": 314,
+      "replies": 118,
+      "bookmarks": 3330,
+      "views": 1253702,
+      "text": "Geist Mono Highlight: an experimental color font that highlights the code.\n\nLanguage-agnostic, 6 themes, no JavaScript, works everywhere (*with OpenType). Based on Geist Mono and GPU Lexer.\n\nhttp://geist-mono-highlight.vercel.app",
+      "officialLinksInPost": [
+        "http://geist-mono-highlight.vercel.app"
+      ]
+    },
+    {
+      "resource": "r94",
+      "name": "Papero",
+      "post": "https://x.com/joshpuckett/status/2135015002923036905",
+      "author": "Josh Puckett",
+      "handle": "joshpuckett",
+      "postedAt": "2026-12-21T14:10:18.000Z",
+      "capturedAt": "2026-12-27T14:32:54.808Z",
+      "likes": 1621,
+      "reposts": 141,
+      "replies": 59,
+      "bookmarks": 1654,
+      "views": 44731,
+      "text": "If you ever have old scans or photos you need to clean up, I made this tool publicly available.\n\nIt’s fast, free, and fully private. The engine is open sourced as well. Have fun!\n\n👉 https://papero.dev",
+      "officialLinksInPost": [
+        "https://papero.dev"
+      ]
+    },
+    {
+      "resource": "r95",
+      "name": "Slop Sans",
+      "post": "https://x.com/michael_chomsky/status/2135554079753711864",
+      "author": "Michael Chomsky",
+      "handle": "michael_chomsky",
+      "postedAt": "2026-12-23T01:52:23.000Z",
+      "capturedAt": "2026-12-27T14:32:52.715Z",
+      "likes": 11598,
+      "reposts": 792,
+      "replies": 281,
+      "bookmarks": 11093,
+      "views": 1509831,
+      "text": "Introducing Slop Sans.\n\nA 697 KB font that detects AI slop and underlines it as you type.\n\nInspired by @shuding, we distilled a 9B parameter model into OpenType positioning tables. The model encodes its predictions in the width of your text.\n\nThe underlines work without a single line of JavaScript.\n\nI'll be using it to improve my own writing.",
+      "officialLinksInPost": []
+    },
+    {
+      "resource": "r96",
+      "name": "Cuvii 界面笔记",
+      "post": "https://x.com/thecuvii/status/2136203006785822774",
+      "author": "Cuvii",
+      "handle": "thecuvii",
+      "postedAt": "2026-12-24T20:51:00.000Z",
+      "capturedAt": "2026-12-27T14:32:54.955Z",
+      "likes": 2375,
+      "reposts": 273,
+      "replies": 98,
+      "bookmarks": 4141,
+      "views": 315835,
+      "text": "同样是 16px，为什么有的字体看起来就是大一号？\n\n标题和正文怎么拉开层级，行高字距怎么调，中英文怎么混排，还有字体怎么挑、字号怎么定？\n\n我们来聊一聊。\n\nhttps://cuvii.dev/notes/typography",
+      "officialLinksInPost": [
+        "https://cuvii.dev/notes/typography"
+      ]
+    }
+  ]
+}

@@ -1,47 +1,95 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-light="day">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="发现设计灵感、工具、组件与 Agent Skills。按用途浏览资源，为你的下一个界面找到合适的起点。">
-  <meta name="theme-color" content="#f3f4fd">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  %TRANSITION%
+  <title>界面设计指南：%COUNT% 个设计灵感、工具、组件与 Agent Skills</title>
+  <meta name="description" content="%COUNT% 个精选设计资源，写明用途、技术栈和费用。按颜色、分类或任务挑选，为你的下一个界面找到合适的起点。">
+  <meta name="theme-color" content="#d9dbdc">
+  <link rel="canonical" href="%SITE%/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="界面设计指南">
+  <meta property="og:title" content="%COUNT% 个设计资源，摊开来挑">
+  <meta property="og:description" content="设计灵感、工具、组件、案例和 Agent Skills，每一张色卡都写明用途、技术栈和费用。">
+  <meta property="og:url" content="%SITE%/">
+  <meta property="og:image" content="%SITE%/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <title>界面设计指南 · UI Design Guide</title>
+  <link rel="preload" href="/fonts/swatch-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/swatch-hei.woff2" as="font" type="font/woff2" crossorigin>
+  <script>%LIGHT_BOOT%</script>
   <link rel="stylesheet" href="./src/style.css">
   <link rel="stylesheet" href="./src/guide.css">
   <link rel="stylesheet" href="./src/portal.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="header-shell toolbar">
-    <div class="nav-main"><a class="brand" href="./" aria-label="UI Design Guide 首页"><span class="brand-rings" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-label">界面设计指南<small>UI DESIGN GUIDE</small></span></a><nav aria-label="主导航"><a class="current" href="#top">首页</a><a href="#featured">精选</a><a href="#collections">专题合集</a><a href="#library">资源目录</a><a href="#guide">选择指南</a></nav></div>
-    <button class="nav-icon-button" id="search-open" aria-label="搜索资源"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
-    <button class="nav-icon-button" id="menu-open" popovertarget="site-menu" aria-label="打开导航菜单"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
-  </header>
-  <nav id="site-menu" popover aria-label="快捷导航"><div class="menu-heading"><span>从这里开始</span><button popovertarget="site-menu" popovertargetaction="hide" aria-label="关闭导航菜单">×</button></div><a href="#top">首页 <span>↗</span></a><a href="#featured">精选资源 <span>↗</span></a><a href="#collections">专题合集 <span>↗</span></a><a href="#library">资源目录 <span>↗</span></a><a href="#guide">选择指南 <span>↗</span></a><a href="https://github.com/chrichuang218/awesome-ui-design" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></nav>
-  <main id="main" class="content">
-    <section class="hero" id="top" aria-labelledby="hero-title"><div class="hero-copy"><h1 id="hero-title">发现好设计，<br>找到好用的工具。</h1><p>精选 <span id="total-count">79</span> 个设计资源，覆盖灵感、工具、<br class="desktop-break">组件与 Agent Skills。</p></div><div class="hero_right" aria-hidden="true"><div class="hero_right-inner"><span class="keyvisual-dot _01"></span><span class="keyvisual-dot _02"></span><span class="keyvisual-dot _03"></span><span class="keyvisual-dot _04"></span><span class="keyvisual-dot _05"></span><span class="keyvisual-dot _06"></span><span class="keyvisual-dot _07"></span><span class="keyvisual-dot _08"></span><span class="keyvisual-dot _09"></span><span class="keyvisual-dot _10"></span></div></div></section>
-    <nav id="categories" class="categories" aria-label="筛选资源分类"></nav>
-    <p class="category-note">从一个分类开始，或 <a href="#guide">按你的任务选择 →</a></p>
-    <section id="featured" class="featured" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">值得先看的设计资源</h2><a class="text-button" href="#library">探索全部 <span aria-hidden="true">↗</span></a></div><div id="featured-items" class="featured-grid"></div></section>
-    <section id="collections" class="collections" aria-labelledby="collections-title"><div class="section-heading"><div><h2 id="collections-title">围绕一个需求，选好一组资源。</h2><p>从免费工具、React 动效到设计 Skills，带走一份有选择理由的清单。</p></div></div><div id="collection-items" class="collection-grid"></div></section>
-    <section id="library" class="library" aria-labelledby="category-title"><div class="section-heading library-heading"><div><h2 id="category-title">全部资源</h2><p id="result-count" role="status" aria-live="polite"></p></div><label class="sort"><span class="sr-only">排序</span><select id="sort"><option value="curated">收录顺序</option><option value="newest">最新收录</option><option value="name">名称 A–Z</option></select></label></div>
-      <div class="library-tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索名称、用途或技术栈，例如：配色、React、动效" aria-label="搜索资源" autocomplete="off"><kbd aria-hidden="true">/</kbd></label><span class="compare-hint">选中资源，即可对比</span></div>
-      <div id="facets" class="facets" role="group" aria-label="按用途、技术栈和费用筛选"></div>
-      <div class="active-filter" id="active-filter" hidden><span id="filter-description"></span><button id="clear-filter" class="text-button">清除筛选 ×</button></div>
-      <div class="resource-grid" id="resources"></div>
-      <div class="empty" id="empty" hidden><span class="empty-symbol" aria-hidden="true">⌕</span><h3>没有找到匹配的资源</h3><p>换个关键词，或放宽用途、技术栈和费用条件。</p><button id="reset" class="primary-button">清除全部筛选</button></div>
-      <div class="pagination"><div><button id="previous" aria-label="上一页">←</button><span id="page-count"></span><button id="next" aria-label="下一页">→</button></div></div>
+  <!-- @header -->
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><b id="total-count">%COUNT%</b> 个设计资源，<br>摊开来挑。</h1>
+        <p>灵感、工具、组件、案例和 Agent Skills，都写明了用途、技术栈和费用。</p>
+      </div>
+      <div class="hero-cats" role="group" aria-label="按分类展开色卡扇"><!-- @categories --></div>
+      <div class="fan" id="fan">
+        <div class="fan-fallback" style="%FAN%" aria-hidden="true"></div>
+        <canvas aria-hidden="true"></canvas>
+        <div class="hub" id="hub">
+          <div class="hub-dial" id="hub-dial">
+            <span class="hub-kind" id="hub-kind"></span>
+            <strong class="hub-name" id="hub-name">界面设计指南</strong>
+            <span class="hub-text" id="hub-text">每一片颜色都是一个设计资源。</span>
+          </div>
+          <div class="hub-actions"><button class="solid" type="button" id="hub-open">快速查看</button><a class="quiet" id="hub-visit" href="#library">全部资源</a></div>
+        </div>
+      </div>
     </section>
-    <section class="guide-section" id="guide" aria-labelledby="guide-title"><div class="section-heading"><div><h2 id="guide-title">选好工具，开始你的下一步。</h2><p>选一个当前任务，找到合适的工具和使用步骤。</p></div></div><div class="intents" id="intents" role="group" aria-label="选择设计任务"></div><div class="project-options" id="project-options" hidden><span id="project-question">你想参考哪类界面？</span><div id="project-choices" class="project-choices" role="group" aria-labelledby="project-question"></div></div><section class="recommendation" aria-labelledby="route-title"><div class="route-summary"><div class="route-intro"><div class="route-context"><span class="tag" id="route-context-label">建议路线</span></div><h3 id="route-title" aria-live="polite" aria-atomic="true"></h3><p id="route-description"></p></div><div class="route-actions"><button class="copy-button" id="copy-prompt"><span data-icon="copy"></span>复制给 AI 的使用提示</button><span class="route-hint">一并复制这 3 步的资源与用法</span></div></div><div class="route-items" id="route-items"></div></section></section>
+
+    <section class="block" id="featured" aria-labelledby="featured-title">
+      <div class="block-head"><div><h2 id="featured-title">最近两个月，设计圈在转什么</h2><p>色柱长短对应发布帖在 X 上的点赞数，采集于 %HEAT_DATE%。</p></div><a class="text-link" href="collections/x-hot-2026-12.html">看热门专题</a></div>
+      <div class="heat"><div class="heat-readout" id="heat-readout"><!-- @heat-readout --></div><ol class="heat-chart" id="heat-chart"><!-- @heat --></ol></div>
+    </section>
+
+    <section class="block" id="guide" aria-labelledby="guide-title">
+      <div class="block-head"><div><h2 id="guide-title">不知道从哪开始？告诉我你要做什么</h2></div></div>
+      <div class="guide">
+        <div>
+          <div class="tasks" id="intents" role="group" aria-label="选择设计任务"><!-- @intents --></div>
+          <div class="projects" id="project-options"><span id="project-question">你想参考哪类界面？</span><div id="project-choices" role="group" aria-labelledby="project-question"><!-- @projects --></div></div>
+        </div>
+        <div>
+          <div class="route-head"><div><h3 id="route-title" aria-live="polite" aria-atomic="true">%ROUTE_TITLE%</h3><p id="route-description">%ROUTE_TEXT%</p></div><button class="solid" type="button" id="copy-prompt">复制给 AI 的提示词</button></div>
+          <ol class="steps" id="route-items"><!-- @steps --></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="collections" aria-labelledby="collections-title">
+      <div class="block-head"><div><h2 id="collections-title">配好的色条，整条拿走</h2><p>每条围绕一个需求，写清为什么选它们，可以复制成 Markdown 清单。</p></div></div>
+      <div class="strips" id="collection-items"><!-- @strips --></div>
+    </section>
+
+    <section class="block" id="library" aria-labelledby="category-title">
+      <div class="block-head"><h2 id="category-title">全部资源</h2></div>
+      <div class="wall-tools">
+        <label class="search"><span class="sr-only">搜索资源</span><!-- @search-icon --><input id="search" type="search" placeholder="搜索名称、用途或技术栈" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
+        <div class="cats" id="categories" role="group" aria-label="筛选资源分类"><!-- @categories --></div>
+      </div>
+      <div class="wall-row" id="facets"><!-- @facets --><label class="select"><span class="sr-only">排序</span><select id="sort"><option value="color">按颜色排</option><option value="newest">最新收录</option><option value="curated">收录顺序</option><option value="name">名称 A–Z</option></select></label><div class="view" role="group" aria-label="色卡显示方式"><button type="button" data-view-mode="colors" aria-pressed="true">看颜色</button><button type="button" data-view-mode="shots" aria-pressed="false">看截图</button></div></div>
+      <div class="wall-state"><span id="result-count" role="status">共 %COUNT% 个资源</span><button id="clear-filter" type="button" hidden>清除筛选</button></div>
+      <div class="wall" id="resources"><!-- @wall --></div>
+      <div class="empty" id="empty" hidden><h3>没有找到匹配的资源</h3><p>换个关键词，或放宽用途、技术栈和费用条件。</p><button id="reset" class="solid" type="button">清除全部筛选</button></div>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><div><a class="brand footer-brand" href="#top"><span>UI.design</span></a><p>为你的下一个好界面，<br>留一点灵感。</p></div><div class="footer-links"><a href="#featured">精选资源</a><a href="#collections">专题合集</a><a href="#library">资源目录</a><a href="#guide">选择指南</a><a href="https://github.com/chrichuang218/awesome-ui-design" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div class="footer-bottom"><span>界面设计指南 / UI Design Guide</span></div></div></footer>
-  <div class="compare-tray" id="compare-tray" hidden role="region" aria-label="待对比资源"><div class="tray-selection"><span id="compare-count" aria-live="polite"></span><div id="compare-names"></div></div><div class="tray-actions"><button id="compare-clear" class="text-button">清空</button><button id="compare-open" class="primary-button">查看对比 ↗</button></div></div>
-  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-header"><span>资源详情</span><button data-close aria-label="关闭详情">×</button></div><div id="detail-body"></div></dialog>
-  <dialog id="comparison" aria-labelledby="comparison-title"><div class="dialog-header"><h2 id="comparison-title">资源对比</h2><button data-close aria-label="关闭对比">×</button></div><p class="dialog-intro">按用途和使用限制，选择更适合当前项目的资源。</p><div id="comparison-body"></div></dialog>
-  <dialog id="prompt-fallback" aria-labelledby="prompt-title"><div class="dialog-header"><h2 id="prompt-title">复制使用提示</h2><button data-close aria-label="关闭使用提示">×</button></div><p>浏览器未允许自动复制，请选中下方文字后复制。</p><textarea id="prompt-text" readonly aria-label="使用提示"></textarea></dialog>
-  <div id="notification" class="notification" role="status" hidden></div>
-  <noscript><p class="content">请启用 JavaScript 使用资源目录和选择指南。</p></noscript>
+  <!-- @footer -->
+
+  <div class="tray" id="compare-tray" hidden role="region" aria-label="待对比资源"><div id="compare-names"></div><button id="compare-clear" type="button">清空</button><button id="compare-open" class="solid" type="button">对比</button></div>
+  <dialog id="detail" aria-labelledby="detail-title"><button class="close" data-close type="button" aria-label="关闭详情"><!-- @close-icon --></button><div id="detail-body"></div></dialog>
+  <dialog id="comparison" aria-labelledby="comparison-title"><button class="close" data-close type="button" aria-label="关闭对比"><!-- @close-icon --></button><div class="sheet-head"><h2 id="comparison-title">并排看看</h2></div><div id="comparison-body" tabindex="0" role="group" aria-label="资源对比"></div></dialog>
+  <dialog id="prompt-fallback" aria-labelledby="prompt-title"><button class="close" data-close type="button" aria-label="关闭手动复制"><!-- @close-icon --></button><div class="sheet-head"><h2 id="prompt-title">手动复制</h2></div><div><p>浏览器没有允许自动复制，请选中下方文字后复制。</p><textarea id="prompt-text" readonly aria-label="待复制的文字"></textarea></div></dialog>
+  <div id="notification" class="toast" role="status" popover="manual"></div>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

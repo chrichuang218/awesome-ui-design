@@ -1,251 +1,329 @@
+// 真实浏览器验收：对生产构建逐项操作。单浏览器顺序执行，避免占用过多内存。
+// 用法：npm run build && npm run test:browser
+// 可选环境变量：SITE_BASE=/awesome-ui-design/（子路径部署）、SITE_URL=https://…（直接验证线上站点）、
+//               PW_BROWSER=chromium、ONLY=名称片段、NO_SHOTS=1（跳过留存截图）
 import { chromium } from 'playwright';
-import { resources } from '../src/resources.js';
-import { resourceIcons } from '../src/resource-icons.js';
-import { collections, resourceMeta } from '../src/portal-data.js';
-const totalPages = Math.ceil(resources.length / 12);
 import { createServer } from 'node:http';
-import { readFile, mkdir } from 'node:fs/promises';
-import { resolve, extname, sep } from 'node:path';
+import { mkdir, readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
 import assert from 'node:assert/strict';
+import { resources } from '../src/resources.js';
+import { collections, resourceMeta } from '../src/portal-data.js';
+import { categories, filterResources, getRoute } from '../src/catalog.js';
+import { xHeat } from '../src/x-heat.js';
+import { hueOrder } from '../src/render.js';
 
-// Exercise the production build under a repository subpath, as GitHub Pages will serve it.
-const root=resolve('dist');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8'};
-const server=createServer(async(req,res)=>{
-  const pathname=new URL(req.url,'http://localhost').pathname;
-  if(!pathname.startsWith('/awesome-ui-design/')){res.writeHead(404).end();return;}
-  const relative=decodeURIComponent(pathname.slice('/awesome-ui-design/'.length))||'index.html';
-  const file=resolve(root,relative);
-  if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
-  try{const body=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'}).end(body);}
-  catch{res.writeHead(404).end();}
-});
-await new Promise(done=>server.listen(0,'127.0.0.1',done));
-const origin=`http://127.0.0.1:${server.address().port}`;
-const base=`${origin}/awesome-ui-design/`;
-let browser;
-try{
-  browser=await chromium.launch({channel:process.env.PW_BROWSER==='chromium'?undefined:'chrome',headless:true});
-  const context=await browser.newContext({viewport:{width:1440,height:1040},permissions:['clipboard-read','clipboard-write']});
-  const page=await context.newPage();const errors=[];
-  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
-  await page.goto(base);await page.locator('.resource').first().waitFor();
-  assert.equal(await page.locator('.resource').count(),12);
-  assert.equal(await page.locator('a[href*="directions.html"], a[href*="resource-research.md"], a[href="#about"]').count(),0);
-  assert.equal(await page.locator('#result-count').textContent(),`找到 ${resources.length} 个资源`);
-  await page.locator('#sort').selectOption('newest');
-  assert.equal(await page.locator('#resources [data-detail]').first().getAttribute('data-detail'),resources.at(-1).id);
-  await page.reload();
-  assert.equal(await page.locator('#sort').inputValue(),'newest');
-  await page.locator('[data-category="assets"]').click();
-  const newestAsset=resources.filter(resource=>resource.category==='assets').at(-1);
-  assert.equal(await page.locator('#resources [data-detail]').first().getAttribute('data-detail'),newestAsset.id);
-  await page.locator('#search').fill(newestAsset.name);
-  await page.locator(`#resources [data-detail="${newestAsset.id}"]`).click();
-  assert.equal(await page.locator('#detail-title').textContent(),newestAsset.name);
-  assert.equal(await page.locator('#detail-body .primary-link').getAttribute('href'),newestAsset.url);
-  await page.keyboard.press('Escape');
-  await page.goto(base);
-  const decodedIcons = await page.evaluate(async ({base,icons}) => Promise.all(icons.map(file => new Promise(resolve => {
-    const image = new Image();
-    image.onload = () => resolve({file,loaded:image.naturalWidth > 0 && image.naturalHeight > 0});
-    image.onerror = () => resolve({file,loaded:false});
-    image.src = base + file;
-  }))), {base,icons:Object.values(resourceIcons).map(icon=>icon.file)});
-  assert.deepEqual(decodedIcons.filter(icon=>!icon.loaded),[], 'every local resource icon decodes');
-  assert.equal(await page.locator('.resource-cover').count(),0);
-  const fallbackPage=await context.newPage();
+const root = resolve('dist');
+const prefix = process.env.SITE_BASE || '/';
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+let server;
+let base = process.env.SITE_URL;
+if (!base) {
+  server = createServer(async (request, response) => {
+    const { pathname } = new URL(request.url, 'http://localhost');
+    const file = resolve(root, `./${decodeURIComponent(pathname.slice(prefix.length)) || 'index.html'}`);
+    if (!pathname.startsWith(prefix) || !file.startsWith(root + sep)) { response.writeHead(404).end(); return; }
+    try { response.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' }).end(await readFile(file)); } catch { response.writeHead(404).end(); }
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  base = `http://127.0.0.1:${server.address().port}${prefix}`;
+}
+if (!base.endsWith('/')) base += '/';
+await mkdir('test-results', { recursive: true });
+
+const browser = await chromium.launch({ channel: process.env.PW_BROWSER === 'chromium' ? undefined : 'chrome', headless: true });
+const problems = [];
+const desktop = { viewport: { width: 1440, height: 900 } };
+const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+async function visit(path = '', options = desktop) {
+  const context = await browser.newContext({ locale: 'zh-CN', colorScheme: 'light', reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'], ...options });
+  const page = await context.newPage();
+  page.setDefaultTimeout(8000);
+  page.setDefaultNavigationTimeout(30000);
+  page.on('pageerror', error => problems.push(`${path} ${error.message}`));
+  page.on('console', message => { if (message.type() === 'error') problems.push(`${path} ${message.text()}`); });
+  page.on('response', response => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
+  await page.goto(base + path);
+  return page;
+}
+const close = page => page.context().close();
+const visibleIds = page => page.locator('#resources .chip:not([hidden])').evaluateAll(cards => cards.map(card => card.dataset.id));
+const clipboard = page => page.evaluate(() => navigator.clipboard.readText());
+const noOverflow = async (page, label) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label} 不应横向溢出`);
+const results = [];
+async function check(name, run) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
+  const started = Date.now();
   try {
-    await fallbackPage.route(`**/${resourceIcons.r19.file}`,route=>route.abort());
-    await fallbackPage.goto(base+'?category=tools');
-    const styleKit=fallbackPage.locator('.resource').filter({has:fallbackPage.locator('[data-detail="r19"]')});
-    await styleKit.locator('.resource-avatar img').waitFor({state:'detached'});
-    assert.equal(await styleKit.locator('.resource-monogram').textContent(),'SK');
-    assert.match(await styleKit.locator('h3').textContent(),/StyleKit/);
-  } finally { await fallbackPage.close(); }
-  await mkdir('test-results',{recursive:true});
-  await page.screenshot({path:'test-results/home-overview.png'});
-  await page.screenshot({path:'test-results/home-desktop.png',fullPage:true});
-  await page.locator('[data-intent="create"]').click();
-  assert.match(await page.locator('#route-items').textContent(),/app-shell-ui/);
-  await page.locator('[data-project="marketing"]').click();
-  assert.match(await page.locator('#route-items').textContent(),/frontend-design/);
-  await page.locator('#copy-prompt').click();
-  const copied=await page.evaluate(()=>navigator.clipboard.readText());assert.match(copied,/品牌 \/ 落地页/);
-  await page.reload();assert.equal(await page.locator('[data-project="marketing"]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('[data-intent="create"]').getAttribute('aria-pressed'),'true');
-  await page.locator('[data-project="portfolio"]').click();
-  assert.match(await page.locator('#route-title').textContent(),/作品集/);
-  assert.match(await page.locator('#route-items').textContent(),/Awwwards/);
-  assert.equal(await page.locator('[data-project="portfolio"]').evaluate(e=>e===document.activeElement),true);
-  await page.locator('[data-intent="improve"]').click();
-  assert.equal(await page.locator('#project-options').isVisible(),false);
-  assert.equal(new URL(page.url()).searchParams.has('project'),false);
-  await page.locator('#copy-prompt').click();
-  assert.doesNotMatch(await page.evaluate(()=>navigator.clipboard.readText()),/项目类型是|博客 \/ 作品集/);
-  await page.locator('[data-intent="motion"]').click();
-  assert.equal(await page.locator('#project-options').isVisible(),false);
-  await page.locator('[data-intent="inspire"]').click();
-  assert.equal(await page.locator('#project-options').isVisible(),true);
-  assert.equal(await page.locator('[data-project="portfolio"]').getAttribute('aria-pressed'),'true');
-  await page.locator('[data-project="marketing"]').click();
-  assert.match(await page.locator('#route-items').textContent(),/Landingfolio/);
-  await page.locator('[data-category="skills"]').click();
-  assert.equal(await page.locator('#result-count').textContent(),`找到 ${resources.filter(r=>r.category==='skills').length} 个资源`);
-  await page.locator('#search').fill('claude-design');assert.equal(await page.locator('.resource').count(),1);
-  await page.locator('#resources [data-detail]').click();assert.equal(await page.locator('#detail').evaluate(e=>e.open),true);
-  assert.equal(await page.locator('#detail a[href="https://github.com/jiji262/claude-design-skill"]').count(),1);
-  assert.equal(await page.locator('#detail .source-list').count(),0);
-  await page.keyboard.press('Escape');assert.equal(await page.locator('#detail').evaluate(e=>e.open),false);
-  await page.locator('#search').fill('zzzzzzzzzz');assert.equal(await page.locator('#empty').isVisible(),true);
-  await page.locator('#reset').click();assert.equal(await page.locator('#result-count').textContent(),`找到 ${resources.length} 个资源`);
-  await page.locator('#resources [data-compare="r1"]').click();
-  await page.locator('#resources [data-compare="r2"]').click();
-  await page.locator('#resources [data-compare="r3"]').click();
-  await page.locator('#resources [data-compare="r4"]').click();assert.match(await page.locator('#notification').textContent(),/最多对比 3/);
-  await page.locator('#compare-open').click();assert.equal(await page.locator('.comparison-item').count(),3);
-  await page.keyboard.press('Escape');await page.locator('#compare-clear').click();
-  assert.equal(await page.locator('#compare-tray').isVisible(),false);
-  await page.locator('#next').click();assert.equal(await page.locator('#page-count').textContent(),`2 / ${totalPages}`);
-  await page.locator('#sort').selectOption('name');assert.equal(await page.locator('#page-count').textContent(),`1 / ${totalPages}`);
-  await page.locator('#sort').blur();await page.keyboard.press('/');assert.equal(await page.locator('#search').evaluate(e=>e===document.activeElement),true);
-  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}}));
-  await page.locator('#copy-prompt').click();assert.equal(await page.locator('#prompt-fallback').evaluate(e=>e.open),true);
-  assert.match(await page.locator('#prompt-text').inputValue(),/建议路线/);await page.keyboard.press('Escape');
-  // Selection survives filtering; removing a chip restores a usable keyboard target.
-  await page.goto(base);
-  await page.locator('#resources [data-compare="r1"]').click();
-  assert.equal(await page.locator('#resources [data-compare="r1"]').evaluate(e=>e===document.activeElement),true);
-  await page.locator('#resources [data-compare="r2"]').click();
-  await page.locator('[data-category="skills"]').click();
-  assert.equal(await page.locator('#featured').isVisible(),false);
-  assert.equal(await page.locator('#compare-names button').count(),2);
-  await page.locator('[data-remove="r1"]').click();
-  assert.equal(await page.locator('[data-remove="r2"]').evaluate(e=>e===document.activeElement),true);
-  assert.equal(await page.locator('#compare-open').isDisabled(),true);
-  await page.locator('[data-remove="r2"]').click();
-  assert.equal(await page.locator('#compare-tray').isVisible(),false);
-  await page.locator('#clear-filter').click();
-  assert.equal(await page.locator('#featured').isVisible(),true);
-  assert.equal(await page.locator('#search').evaluate(e=>e===document.activeElement),true);
-  await page.locator('[data-intent="improve"]').click();
-  assert.equal(await page.locator('[data-intent="improve"]').evaluate(e=>e===document.activeElement),true);
-  await page.locator('#resources [data-detail="r1"]').click();
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('#resources [data-detail="r1"]').evaluate(e=>e===document.activeElement),true);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.locator('#resources [data-detail="r1"]').click();
-  assert.equal(await page.locator('#detail').evaluate(e=>getComputedStyle(e).animationName),'none');
-  await page.keyboard.press('Escape');
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  // Filters survive sharing, refresh and a visit to a static detail page.
-  await page.goto(base);
-  await page.locator('[data-category="assets"]').click();
-  for(const [facet,value] of Object.entries({use:'motion',stack:'react',price:'free'})){
-    await page.locator(`#filter-${facet}`).selectOption(value);
-    assert.equal(new URL(page.url()).searchParams.get(facet),value);
+    await run();
+    assert.deepEqual(problems, [], name);
+  } catch (error) {
+    console.error(`✗ ${name}\n${problems.join('\n')}`);
+    throw error;
   }
-  await page.locator('#search').fill('react bits');
-  assert.equal(await page.locator('.resource').count(),1);
-  const filteredUrl=page.url();
-  await page.reload();
-  for(const [facet,value] of Object.entries({use:'motion',stack:'react',price:'free'}))assert.equal(await page.locator(`#filter-${facet}`).inputValue(),value);
-  await page.locator('#resources [data-detail="r31"]').click();
-  assert.equal(await page.locator('#detail a[href$="resources/r31.html"]').count(),1);
-  await page.keyboard.press('Escape');
-  await page.locator('#resources h3 a[href$="resources/r31.html"]').click();
-  assert.equal(page.url(),base+'resources/r31.html');
-  assert.equal(await page.locator('h1').textContent(),resources.find(resource=>resource.id==='r31').name);
-  assert.equal(await page.locator('.metadata-grid').count(),1);
-  for(const field of ['alternatives','companions'])for(const id of resourceMeta.r31[field]){
-    const href=await page.locator(`#${field} .related-grid a[href$="/${id}.html"]`).getAttribute('href');
-    assert.equal(new URL(href,page.url()).href,base+`resources/${id}.html`);
-  }
-  await page.locator('[data-copy="link"]').click();
-  await page.waitForFunction(()=>document.querySelector('#copy-status').textContent.trim());
-  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),page.url());
-  await page.screenshot({path:'test-results/detail-desktop.png',fullPage:true});
-  await page.goBack();
-  assert.equal(page.url(),filteredUrl);
-  assert.equal(await page.locator('#filter-price').inputValue(),'free');
-  assert.equal(await page.locator('.resource').count(),1);
-  await page.locator('#clear-filter').click();
-  for(const facet of ['use','stack','price']){
-    assert.equal(await page.locator(`#filter-${facet}`).inputValue(),'');
-    assert.equal(new URL(page.url()).searchParams.has(facet),false);
-  }
-  assert.equal(await page.locator('#search').inputValue(),'');
-  assert.equal(await page.locator('#result-count').textContent(),`找到 ${resources.length} 个资源`);
-  await page.goto(base+'?use=invalid&stack=invalid&price=invalid');
-  assert.equal(await page.locator('#result-count').textContent(),`找到 ${resources.length} 个资源`);
-  for(const facet of ['use','stack','price'])assert.equal(await page.locator(`#filter-${facet}`).inputValue(),'');
+  results.push(name);
+  console.log(`✓ ${name} (${Date.now() - started}ms)`);
+}
 
-  // Every curated page is emitted with readable HTML; Markdown remains available when clipboard access fails.
-  for(const path of [...resources.map(resource=>`resources/${resource.id}.html`),...collections.map(collection=>`collections/${collection.id}.html`)]){
-    assert.match(await readFile(resolve(root,path),'utf8'),/<h1\b[^>]*>[^<]+<\/h1>/,path);
-  }
-  await page.goto(base);
-  for(const collection of collections)assert.equal(await page.locator(`#collections a[href$="collections/${collection.id}.html"]`).count(),1);
-  const collection=collections.find(item=>item.id==='free-design-kit');
-  await page.locator(`#collections a[href$="collections/${collection.id}.html"]`).click();
-  assert.equal(page.url(),base+`collections/${collection.id}.html`);
-  assert.equal(await page.locator('h1').textContent(),collection.title);
-  await page.locator('[data-copy="markdown"]').click();
-  await page.waitForFunction(()=>document.querySelector('#copy-status').textContent.trim());
-  const markdown=await page.evaluate(()=>navigator.clipboard.readText());
-  assert.ok(markdown.includes(collection.title)&&markdown.includes(page.url()));
-  for(const item of collection.items){
-    const resource=resources.find(resource=>resource.id===item.id);
-    assert.ok(markdown.includes(resource.name)&&markdown.includes(resource.url)&&markdown.includes(item.reason));
-  }
-  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}}));
-  await page.locator('[data-copy="markdown"]').click();
-  await page.locator('#copy-fallback').waitFor({state:'visible'});
-  // Windows clipboard uses CRLF; textarea values normalize line endings to LF.
-  assert.equal(await page.locator('#copy-text').inputValue(),markdown.replace(/\r\n/g,'\n'));
-  assert.equal(await page.locator('#copy-text').evaluate(element=>element===document.activeElement&&element.selectionStart===0&&element.selectionEnd===element.value.length),true);
-  for(const width of [320,390,1440]){
-    await page.setViewportSize({width,height:900});
-    for(const path of ['resources/r31.html',`collections/${collection.id}.html`]){
-      await page.goto(base+path);
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${path} overflow ${width}`);
-    }
-    if(width===390)await page.screenshot({path:'test-results/collection-mobile.png',fullPage:true});
-  }
-  const staticContext=await browser.newContext({javaScriptEnabled:false});
-  try{
-    const staticPage=await staticContext.newPage();
-    for(const path of ['resources/r31.html',`collections/${collection.id}.html`]){
-      await staticPage.goto(base+path);
-      assert.equal(await staticPage.locator('h1').isVisible(),true);
-      assert.ok(await staticPage.locator('main a[href]').count()>0);
-    }
-  }finally{await staticContext.close();}
-  // Header controls and source-derived image geometry remain usable after restyling.
-  await page.goto(base);
-  await page.locator('#menu-open').click();
-  assert.equal(await page.locator('#site-menu').evaluate(e=>e.matches(':popover-open')),true);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('#site-menu').evaluate(e=>e.matches(':popover-open')),false);
-  await page.locator('#search-open').click();
-  assert.equal(await page.locator('#search').evaluate(e=>e===document.activeElement),true);
-  await page.locator('#featured').scrollIntoViewIfNeeded();
-  await page.locator('.feature-image > img').first().waitFor();
-  const featuredImages=await page.locator('.feature-image > img').evaluateAll(images=>images.map(image=>({loaded:image.complete&&image.naturalWidth>0,ratio:image.getBoundingClientRect().width/image.getBoundingClientRect().height})));
-  assert.ok(featuredImages.every(image=>image.loaded),'featured images load locally');
-  assert.ok(featuredImages.every(image=>Math.abs(image.ratio-16/9)<0.02),'16:9 image geometry from reference');
-  for(const width of [320,390,768,1440]){
-    await page.setViewportSize({width,height:900});await page.goto(base);await page.locator('.resource').first().waitFor();
+try {
+  await check('首页预渲染完整目录，默认按颜色排列', async () => {
+    const page = await visit();
+    assert.deepEqual(await visibleIds(page), hueOrder);
+    assert.equal(await page.locator('#total-count').textContent(), String(resources.length));
+    assert.equal(await page.locator('a[href*="resource-research"], a[href*="linux.do"]').count(), 0, '页面不展示内部研究文档');
+    await noOverflow(page, '桌面首页');
+    await close(page);
+  });
+  await check('搜索、分类、筛选、排序与 URL 恢复', async () => {
+    const page = await visit();
+    await page.keyboard.press('/');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'search');
+    await page.locator('#search').fill('react 动效');
+    await page.waitForFunction(count => document.querySelectorAll('#resources .chip:not([hidden])').length === count, filterResources('react 动效', 'all').length);
+    await page.locator('#categories [data-category="assets"]').click();
+    await page.locator('#filter-price').selectOption('free');
+    await page.locator('#sort').selectOption('newest');
+    const expected = filterResources('react 动效', 'assets', { price: 'free' }).map(resource => resource.id).reverse();
+    assert.ok(expected.length > 0);
+    assert.deepEqual(await visibleIds(page), expected);
+    assert.equal(await page.locator('#result-count').textContent(), `找到 ${expected.length} 个资源`);
+    await page.reload();
+    assert.deepEqual(await visibleIds(page), expected, '刷新后条件保留');
+    assert.equal(await page.locator('#search').inputValue(), 'react 动效');
+    await page.locator('#clear-filter').click();
+    assert.equal((await visibleIds(page)).length, resources.length);
+    await page.locator('#search').fill('没有这种资源');
+    await page.locator('#empty').waitFor();
+    await page.locator('#reset').click();
+    assert.equal((await visibleIds(page)).length, resources.length);
+    await close(page);
+  });
+  await check('旧版分享链接仍然有效', async () => {
+    const page = await visit('?intent=create&project=marketing&category=skills&q=gsap&sort=name&use=motion&stack=gsap#library');
+    assert.deepEqual(await visibleIds(page), ['r64']);
+    assert.equal(await page.locator('#route-title').textContent(), getRoute('create', 'marketing').title);
+    assert.equal(await page.locator('#sort').inputValue(), 'name');
+    for (const id of ['top', 'featured', 'collections', 'library', 'guide']) assert.equal(await page.locator(`#${id}`).count(), 1);
+    await page.goto(`${base}?category=nope&sort=bad&price=x`);
+    assert.equal((await visibleIds(page)).length, resources.length, '无效参数回到默认状态');
+    await close(page);
+  });
+  await check('色卡扇：键盘、指针、分类收拢', async () => {
+    const page = await visit();
+    const dial = page.locator('#hub-dial');
+    const name = () => page.locator('#hub-name').textContent();
+    await dial.focus();
+    await page.keyboard.press('Home');
+    await page.waitForFunction(() => document.querySelector('#hub-dial').getAttribute('aria-valuenow') === '1');
+    const first = await name();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('#hub-dial').getAttribute('aria-valuenow') === '2');
+    assert.notEqual(await name(), first);
+    await page.mouse.move(400, 640);
+    await page.waitForFunction(() => Number(document.querySelector('#hub-dial').getAttribute('aria-valuenow')) > 5);
+    const target = await name();
+    await page.mouse.click(400, 640);
+    await page.locator('#detail[open]').waitFor();
+    assert.ok((await page.locator('#detail-title').textContent()).startsWith(target), '点击扇叶打开对应资源');
+    await page.keyboard.press('Escape');
+    await page.locator('.hero-cats [data-category="examples"]').click();
+    const count = resources.filter(resource => resource.category === 'examples').length;
+    await page.waitForFunction(value => document.querySelector('#hub-dial').getAttribute('aria-valuemax') === String(value), count);
+    assert.equal((await visibleIds(page)).length, count, '扇面与色卡墙使用同一分类');
+    await close(page);
+  });
+  await check('快速查看：信息、复制与返回焦点', async () => {
+    const page = await visit('?q=Slop');
+    const face = page.locator('[data-id="r95"] .chip-face');
+    await face.click();
+    await page.locator('#detail[open]').waitFor();
+    assert.equal(await page.locator('#detail-title').textContent(), 'Slop Sans');
+    assert.equal(await page.locator('#detail .primary-link').getAttribute('href'), resources.find(resource => resource.id === 'r95').url);
+    assert.equal(await page.locator(`#detail a[href="${xHeat.r95.url}"]`).count(), 1);
+    await page.locator('#detail [data-resource-copy]').click();
+    await page.locator('#notification').waitFor();
+    assert.match(await clipboard(page), /slopsans\.context\.dev/);
+    await page.locator('#detail [data-hex]').click();
+    await page.waitForFunction(async () => (await navigator.clipboard.readText()).startsWith('#'));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#detail').evaluate(dialog => dialog.open), false);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.detail), 'r95');
+    await close(page);
+  });
+  await check('对比：最多三项、移除与并排内容', async () => {
+    const page = await visit('#library');
+    for (const id of ['r33', 'r81', 'r34', 'r2']) await page.locator(`[data-id="${id}"] .chip-compare`).click();
+    assert.equal(await page.locator('#compare-names button').count(), 3);
+    assert.match(await page.locator('#notification').textContent(), /最多对比 3 个/);
+    await page.locator('#compare-open').click();
+    assert.equal(await page.locator('#comparison .versus').count(), 3);
+    assert.match(await page.locator('#comparison').textContent(), /部分免费/);
+    await page.locator('#comparison .close').click();
+    await page.locator('[data-remove="r34"]').click();
+    await page.locator('[data-remove="r33"]').click();
+    assert.equal(await page.locator('#compare-open').isDisabled(), true);
+    await page.locator('#compare-clear').click();
+    assert.equal(await page.locator('#compare-tray').isVisible(), false);
+    await close(page);
+  });
+  await check('怎么选：任务、项目类型与提示词', async () => {
+    const page = await visit('#guide');
     await page.locator('[data-intent="create"]').click();
     await page.locator('[data-project="portfolio"]').click();
-    assert.equal(await page.locator('#project-options').isVisible(),true);
-    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false,`overflow ${width}`);
-    if(width===390){
-      await page.locator('[data-intent="motion"]').click();assert.match(await page.locator('#route-title').textContent(),/反馈/);
-      await page.screenshot({path:'test-results/home-mobile.png',fullPage:true});
+    assert.equal(await page.locator('#route-title').textContent(), getRoute('create', 'portfolio').title);
+    await page.locator('#copy-prompt').click();
+    await page.locator('#notification').waitFor();
+    assert.match(await clipboard(page), /博客 \/ 作品集/);
+    await page.locator('[data-intent="motion"]').click();
+    assert.equal(await page.locator('#project-options').isVisible(), false);
+    assert.equal(await page.locator('#route-items .step').count(), 3);
+    await close(page);
+  });
+  await check('复制受限时提供手动复制', async () => {
+    const page = await visit('#guide');
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } }));
+    await page.locator('#copy-prompt').click();
+    await page.locator('#prompt-fallback[open]').waitFor();
+    assert.match(await page.locator('#prompt-text').inputValue(), /建议路线/);
+    await close(page);
+  });
+  await check('近期热门：柱高与点赞成比例，悬停显示来源', async () => {
+    const page = await visit('#featured');
+    const bars = await page.locator('[data-heat]').evaluateAll(list => list.map(bar => [bar.dataset.heat, bar.querySelector('.heat-fill').offsetHeight]));
+    const tallest = Math.max(...bars.map(([, height]) => height));
+    const most = Math.max(...Object.values(xHeat).map(heat => heat.likes));
+    for (const [id, height] of bars) assert.ok(Math.abs(height / tallest - xHeat[id].likes / most) < 0.01, `${id} 柱高`);
+    await page.locator('[data-heat="r87"]').hover();
+    assert.equal(await page.locator('#heat-readout a').getAttribute('href'), xHeat.r87.url);
+    await close(page);
+  });
+  await check('光源切换会记住，并跟随系统深色偏好', async () => {
+    const page = await visit('', { ...desktop, colorScheme: 'dark' });
+    assert.equal(await page.locator('html').getAttribute('data-light'), 'off');
+    await page.locator('input[value="warm"]').check();
+    await page.goto(`${base}resources/r1.html`);
+    assert.equal(await page.locator('html').getAttribute('data-light'), 'warm');
+    await close(page);
+  });
+  await check('截图模式、图标与截图全部可解码', async () => {
+    const page = await visit('?view=shots#library');
+    assert.equal(await page.locator('#resources').getAttribute('data-view'), 'shots');
+    const broken = await page.evaluate(async () => {
+      const urls = [...new Set([...document.querySelectorAll('#resources img')].map(image => image.src))];
+      const checks = urls.map(url => new Promise(done => { const image = new Image(); image.onload = () => done(image.naturalWidth ? '' : url); image.onerror = () => done(url); image.src = url; }));
+      return (await Promise.all(checks)).filter(Boolean);
+    });
+    assert.deepEqual(broken, []);
+    await close(page);
+  });
+  await check(`全部 ${resources.length} 个详情页与 ${collections.length} 个专题页可直接打开，站内链接有效`, async () => {
+    const page = await visit();
+    const paths = [...resources.map(resource => `resources/${resource.id}.html`), ...collections.map(collection => `collections/${collection.id}.html`)];
+    const report = await page.evaluate(async ({ origin, paths }) => {
+      const missing = [];
+      const linked = new Set();
+      // 限制并发，避免一次发出数百个请求造成误报。
+      const pool = async (list, task) => { const queue = [...list]; await Promise.all(Array.from({ length: 16 }, async () => { while (queue.length) await task(queue.shift()); })); };
+      await pool(paths, async path => {
+        const response = await fetch(origin + path);
+        const html = await response.text();
+        const parsed = new DOMParser().parseFromString(html, 'text/html');
+        if (!response.ok || !parsed.querySelector('h1') || !parsed.querySelector('link[rel="canonical"]')) missing.push(path);
+        for (const node of parsed.querySelectorAll('a[href], link[rel="stylesheet"], script[src], img[src]')) { const url = new URL(node.getAttribute('href') || node.getAttribute('src'), origin + path); if (url.origin === location.origin) linked.add(url.origin + url.pathname); }
+      });
+      await pool(linked, async url => { if (!(await fetch(url, { method: 'HEAD' })).ok) missing.push(url); });
+      return { missing, linked: linked.size };
+    }, { origin: base, paths });
+    assert.deepEqual(report.missing, []);
+    assert.ok(report.linked > resources.length);
+    await close(page);
+  });
+  await check('详情页：依据、安装命令、相邻色卡', async () => {
+    const page = await visit('resources/r63.html');
+    assert.equal(await page.locator('h1').textContent(), resources.find(resource => resource.id === 'r63').name);
+    await page.locator('[data-copy="install"]').click();
+    await page.locator('#notification').waitFor();
+    assert.match(await clipboard(page), /npx skills/);
+    assert.equal(await page.locator('.neighbours a').count(), 2);
+    await page.goto(`${base}resources/r81.html`);
+    assert.equal(await page.locator(`.facts a[href="${resourceMeta.r81.priceSource}"]`).count(), 1);
+    await page.goto(`${base}collections/x-hot-2026-12.html`);
+    await page.locator('[data-copy="markdown"]').click();
+    await page.locator('#notification').waitFor();
+    assert.match(await clipboard(page), /^# 近两个月 X 上的热门设计资源[\s\S]+专题链接：/);
+    await page.locator('#search-open').click();
+    await page.waitForFunction(() => document.activeElement?.id === 'search');
+    await close(page);
+  });
+  await check('页面过渡开启时，连续跳转与快速开关弹层不报错', async () => {
+    const page = await visit('#library', { ...desktop, reducedMotion: 'no-preference' });
+    for (let round = 0; round < 3; round++) {
+      await page.locator('[data-id="r12"] .chip-face').click();
+      await page.locator('#detail[open]').waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('[data-id="r12"] h3 a').click();
+      await page.waitForURL(/r12\.html$/);
+      await page.locator('.neighbours a').last().click();
+      await page.waitForURL(url => !url.pathname.endsWith('r12.html'));
+      await page.locator('#search-open').click();
+      await page.waitForFunction(() => document.activeElement?.id === 'search');
     }
-  }
-  assert.deepEqual(errors,[]);
-  console.log('PASS: production subpath, static resource + collection pages, facet intersections + URL restore, guided recommendations, clipboard + fallback, details, compare limit, paging, keyboard, 320/390/768/1440 layouts, navigation menu, local image geometry. Console clean.');
-}finally{if(browser)await browser.close();await new Promise(done=>server.close(done));}
+    await close(page);
+  });
+  await check('手机端：扇面拖动、弹层、菜单与触控尺寸', async () => {
+    const page = await visit('', phone);
+    await noOverflow(page, '手机首页');
+    const before = await page.locator('#hub-dial').getAttribute('aria-valuenow');
+    const box = await page.locator('#fan canvas').boundingBox();
+    const cdp = await page.context().newCDPSession(page);
+    const point = (x, y) => [{ x, y }];
+    const y = box.y + box.height * 0.3;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(300, y) });
+    for (let x = 290; x >= 80; x -= 15) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(x, y) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForFunction(value => document.querySelector('#hub-dial').getAttribute('aria-valuenow') !== value, before);
+    await page.waitForTimeout(400); // 等触摸手势识别结束，紧接着的点按会被浏览器当成手势的一部分
+    await page.locator('.menu-button').tap();
+    await page.locator('#site-menu a[href="#library"]').tap();
+    assert.equal(await page.locator('#site-menu').evaluate(menu => menu.matches(':popover-open')), false);
+    await page.locator('[data-id="r12"] .chip-face').tap();
+    await page.locator('#detail[open]').waitFor();
+    await noOverflow(page, '手机弹层');
+    await page.locator('#detail .close').tap();
+    const small = await page.evaluate(() => [...document.querySelectorAll('button, .solid, .quiet, select, .round')].filter(node => { const area = node.getBoundingClientRect(); return area.width && (area.width < 40 || area.height < 36); }).map(node => `${node.className}#${node.id} ${node.textContent.trim().slice(0, 12)}`));
+    assert.deepEqual(small, [], '触控目标过小');
+    await close(page);
+  });
+  await check('窄屏 320px 与平板不溢出', async () => {
+    for (const [width, height] of [[320, 640], [820, 1180], [1024, 768]]) for (const path of ['', 'resources/r63.html', 'collections/design-skills.html']) {
+      const page = await visit(path, { viewport: { width, height } });
+      await noOverflow(page, `${width}px ${path || '首页'}`);
+      await close(page);
+    }
+  });
+  await check('没有 JavaScript 时仍可浏览全部资源', async () => {
+    const page = await visit('', { ...desktop, javaScriptEnabled: false });
+    assert.equal(await page.locator('#resources .chip h3 a').count(), resources.length);
+    assert.equal(await page.locator('.fan-fallback').isVisible(), true);
+    await close(page);
+  });
+  if (!process.env.NO_SHOTS) await check('留存最终截图', async () => {
+    const shots = [
+      ['desktop-home', '', desktop], ['desktop-hot', '#featured', desktop], ['desktop-guide', '#guide', desktop], ['desktop-collections', '#collections', desktop],
+      ['desktop-wall', '#library', desktop], ['desktop-shots', '?view=shots#library', desktop], ['desktop-dark', '', { ...desktop, colorScheme: 'dark' }],
+      ['desktop-detail', 'resources/r87.html', desktop], ['desktop-collection', 'collections/x-hot-2026-12.html', desktop],
+      ['mobile-home', '', phone], ['mobile-hot', '#featured', phone], ['mobile-wall', '#library', phone], ['mobile-detail', 'resources/r96.html', phone]
+    ];
+    for (const [name, path, options] of shots) {
+      const page = await visit(path, options);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(350);
+      await page.screenshot({ path: `test-results/${name}.png` });
+      await close(page);
+    }
+  });
+  console.log(`\n${results.length} 项通过：${Object.keys(categories).length - 1} 个分类、${resources.length} 个资源、${collections.length} 个专题。站点：${base}`);
+} finally {
+  await browser.close();
+  server?.close();
+}

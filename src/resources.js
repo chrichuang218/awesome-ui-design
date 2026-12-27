@@ -1,11 +1,11 @@
-// 来源：docs/resource-research.md 与 docs/x-resource-research.md；按收录顺序追加，保留稳定 ID。
+// 来源：docs/resource-research.md、docs/x-resource-research.md 与 docs/x-hot-2026-12.md；按收录顺序追加，保留稳定 ID。
 export const resources = [
   {
     "id": "r1",
-    "name": "Godly",
+    "name": "Recent（原 Godly）",
     "category": "inspiration",
     "description": "精选网页设计案例、整站视觉方向",
-    "url": "https://godly.website/",
+    "url": "https://recent.design/",
     "sources": [
       {
         "label": "前端审美积累贴",
@@ -16,7 +16,7 @@ export const resources = [
         "url": "https://linux.do/t/topic/2719422"
       }
     ],
-    "note": "",
+    "note": "2026-12-27 核验：原地址 godly.website 会跳转到 recent.design，现名 Recent，除网页外还收录品牌、动效、插画与平面作品。",
     "related": []
   },
   {
@@ -279,7 +279,7 @@ export const resources = [
     "id": "r18",
     "name": "Reeoo",
     "category": "inspiration",
-    "description": "网页设计灵感画廊；来源帖说明其已停止维护",
+    "description": "网页与视觉设计参考画廊，可按类别浏览海报、品牌和网页作品",
     "url": "https://reeoo.com/",
     "sources": [
       {
@@ -287,7 +287,7 @@ export const resources = [
         "url": "https://linux.do/t/topic/979780"
       }
     ],
-    "note": "",
+    "note": "来源帖曾标记它停止维护；2026-12-27 核验时网站可正常访问，并已改版。",
     "related": []
   },
   {
@@ -356,7 +356,7 @@ export const resources = [
         "url": "https://linux.do/t/topic/1189324"
       }
     ],
-    "note": "",
+    "note": "2026-12-27 核验时域名无法解析，网站可能已下线。可以先看同类替代。",
     "related": []
   },
   {
@@ -458,7 +458,7 @@ export const resources = [
         "url": "https://linux.do/t/topic/2641703"
       }
     ],
-    "note": "",
+    "note": "官网公告：Variant 将于 2027 年 1 月 1 日停止服务，在此之前仅向现有订阅用户开放，请尽快导出作品。团队已转向新的设计模型 Gestalt。",
     "related": []
   },
   {
@@ -650,7 +650,7 @@ export const resources = [
         "url": "https://linux.do/t/topic/2539172"
       }
     ],
-    "note": "",
+    "note": "2026-12-27 核验时域名无法解析，工具可能已下线。",
     "related": []
   },
   {
@@ -1008,7 +1008,7 @@ export const resources = [
     "name": "high-end-visual-design（Taste Skill）",
     "category": "skills",
     "description": "面向 Awwwards 风格、强视觉、电影感与密集微交互的高端营销站或创意作品集",
-    "url": "https://github.com/Leonxlnx/taste-skill",
+    "url": "https://github.com/Leonxlnx/taste-skill-classics",
     "sources": [
       {
         "label": "让网站风格高大上的 skill",
@@ -1019,7 +1019,7 @@ export const resources = [
         "url": "https://linux.do/t/topic/2825405"
       }
     ],
-    "note": "规则非常强势，会禁用若干常见字体、图标、边框和布局；不适合企业后台、无障碍优先或需要严格继承既有品牌系统的项目。",
+    "note": "已从 taste-skill 主仓库迁到 taste-skill-classics，安装名不变。规则非常强势，会禁用若干常见字体、图标、边框和布局；不适合企业后台、无障碍优先或需要严格继承既有品牌系统的项目。",
     "related": [
       {
         "label": "skills.sh",
@@ -1103,9 +1103,17 @@ export const resources = [
       {
         "label": "佬们前端 UI 有什么 skills",
         "url": "https://linux.do/t/topic/2578911"
+      },
+      {
+        "label": "Emil Kowalski 发布 fix-layout-shift",
+        "url": "https://x.com/emilkowalski/status/2128144147479708045"
+      },
+      {
+        "label": "Emil Kowalski 发布 ui-research",
+        "url": "https://x.com/emilkowalski/status/2133541558259515411"
       }
     ],
-    "note": "不应把整套动效一次性套满页面：先用 `find-animation-opportunities` 判断是否该动，再用 `animate` 实现，已有动效才用 review/improve。部分 Skill 只审查或规划，不会改代码。",
+    "note": "不应把整套动效一次性套满页面。先用主 Skill `emil-design-eng` 判断是否该动并实现，已有动效再用 `improve-animations` 审查。作者已合并 6 个旧 Skill：`animate`、`find-animation-opportunities`、`review-animations` 等不再单独提供，旧用户需按 README 更新。近期新增 `ui-research` 与 `fix-layout-shift`。",
     "related": [
       {
         "label": "emil-design-eng",
@@ -1397,5 +1405,347 @@ export const resources = [
     ],
     "note": "UI-Layouts 的独立工具站，可按具体视觉效果选择工具；生成结果仍需放进真实页面检查。",
     "related": []
+  },
+  {
+    "id": "r80",
+    "name": "Refto Explore",
+    "category": "inspiration",
+    "description": "精选网站、落地页与产品页面灵感库，可按分类、风格和页面区块筛选，附高清截图与 DESIGN.md",
+    "url": "https://refto.one/explore",
+    "sources": [
+      {
+        "label": "GitHub Issue #1（开发者自荐）",
+        "url": "https://github.com/chrichuang218/awesome-ui-design/issues/1"
+      }
+    ],
+    "note": "网页版灵感库可免登录浏览。Refto for Mac 是另一款本地参考图管理 App，试用 15 天后一次性买断。由开发者自荐收录。",
+    "related": [
+      {
+        "label": "DESIGN.md 列表",
+        "url": "https://refto.one/design-md"
+      }
+    ]
+  },
+  {
+    "id": "r81",
+    "name": "PDFFields 配色生成器",
+    "category": "tools",
+    "description": "在浏览器本地生成 OKLCH 配色与 50–950 色阶，检查 WCAG / APCA 对比度和色盲冲突，导出 CSS 变量与 Tailwind v4 主题",
+    "url": "https://www.pdffields.com/color-palette-generator",
+    "sources": [
+      {
+        "label": "GitHub Issue #2（开发者自荐）",
+        "url": "https://github.com/chrichuang218/awesome-ui-design/issues/2"
+      }
+    ],
+    "note": "配色、对比度修正、色盲模拟，以及 tokens.css、tailwind.theme.css、SVG 色卡导出免费且无需注册；完整 Token 压缩包和 PDF 报告需要付费方案。由开发者自荐收录。",
+    "related": [
+      {
+        "label": "付费方案",
+        "url": "https://www.pdffields.com/pricing"
+      }
+    ]
+  },
+  {
+    "id": "r82",
+    "name": "Skullet",
+    "category": "assets",
+    "description": "自动测量真实组件并画出对应骨架屏，减少手写占位和加载完成时的布局跳动",
+    "url": "https://skullet.lochie.me/",
+    "sources": [
+      {
+        "label": "Lochie Axon 发布",
+        "url": "https://x.com/lochieaxon/status/2116519949799960590"
+      }
+    ],
+    "note": "支持 React、Vue、Svelte 与原生 JavaScript。它会先隐藏渲染一份示例数据来测量尺寸，需要为组件准备合理的示例内容。",
+    "related": [
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/lochie/skullet"
+      }
+    ]
+  },
+  {
+    "id": "r83",
+    "name": "Fontzz",
+    "category": "assets",
+    "description": "36 套用代码绘制的原创开源西文字体，每套含 100–900 字重，可下载可变字体、TTF 与 WOFF2",
+    "url": "https://fontzz.vercel.app/",
+    "sources": [
+      {
+        "label": "Hassan 发布",
+        "url": "https://x.com/nutlope/status/2117283561019515097"
+      }
+    ],
+    "note": "字符集以拉丁字母为主，每套约 285 个字符，不含中文；中文界面需要另配中文字体。",
+    "related": [
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/Nutlope/fontzz"
+      }
+    ]
+  },
+  {
+    "id": "r84",
+    "name": "Interfaces",
+    "category": "inspiration",
+    "description": "Jakub Krehel 的设计工程杂志：动画、字体、布局、配色与面向 Agent 的设计系统，附可操作示例",
+    "url": "https://interfaces.dev/",
+    "sources": [
+      {
+        "label": "Jakub Krehel 发布新一期",
+        "url": "https://x.com/jakubkrehel/status/2125640198255972678"
+      }
+    ],
+    "note": "付费订阅，部分期数可免费阅读；配套的 lint 规则 outtrue 单独开源。11 月 25 日这期讲如何建立适合 Agent 使用的设计系统。",
+    "related": [
+      {
+        "label": "开源 lint 规则",
+        "url": "https://github.com/jakubkrehel/outtrue"
+      }
+    ]
+  },
+  {
+    "id": "r85",
+    "name": "UI SDK",
+    "category": "assets",
+    "description": "把弹层、选择、键盘导航、拖拽等交互拆成可组合的行为，让你和 Agent 搭出现成组件库里没有的控件",
+    "url": "https://ui-sdk.dev/",
+    "sources": [
+      {
+        "label": "shadcn 说明为何要做 UI SDK",
+        "url": "https://x.com/shadcn/status/2126032449582813307"
+      }
+    ],
+    "note": "支持 React、Vue、Svelte、Solid、Web Components 与 Angular，React 需 19 或更高版本。核验时仍为 0.1 beta，接口可能变化。",
+    "related": [
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/vercel-labs/ui"
+      }
+    ]
+  },
+  {
+    "id": "r86",
+    "name": "Anime.js 编辑器",
+    "category": "tools",
+    "description": "直接在浏览器里用时间线和关键帧编辑网页动画，对比版本后把改动写回代码",
+    "url": "https://animejs.com/editor",
+    "sources": [
+      {
+        "label": "Julian Garnier 发布 Anime.js v5",
+        "url": "https://x.com/JulianGarnier/status/2127813577386156501"
+      }
+    ],
+    "note": "官网可以直接试用，本地用 npx @animatorkit/editor 启动。基础编辑器与 MIT 许可的动画引擎可免费使用，错峰、滚动、弹簧等高级编辑器在付费的 Editor Kit 中。",
+    "related": [
+      {
+        "label": "Editor Kit",
+        "url": "https://animejs.com/animatorkit"
+      },
+      {
+        "label": "引擎仓库",
+        "url": "https://github.com/juliangarnier/anime"
+      }
+    ]
+  },
+  {
+    "id": "r87",
+    "name": "ibelick/skills",
+    "category": "skills",
+    "description": "从网站、截图或视频中提取配色、字体、组件和动效，在画布上重建设计语言；也能按一张图找视觉参考",
+    "url": "https://github.com/ibelick/skills",
+    "sources": [
+      {
+        "label": "Ibelick 发布 extract-taste",
+        "url": "https://x.com/Ibelick/status/2128766346716500384"
+      },
+      {
+        "label": "Ibelick 发布 find-references",
+        "url": "https://x.com/Ibelick/status/2134969349278404856"
+      }
+    ],
+    "note": "先用 extract-taste 提取，再用 refine-taste 逐版修正；find-references 会附上每张参考的来源。提取结果用于学习规律，不要直接照搬他人品牌。",
+    "related": [
+      {
+        "label": "Skill 说明页",
+        "url": "https://ibelick.com/skills"
+      }
+    ]
+  },
+  {
+    "id": "r88",
+    "name": "Tango",
+    "category": "tools",
+    "description": "开源 macOS 原生设计工具，用节点连接手势、弹簧、状态和着色器，边改边预览，还能同步到 iPhone",
+    "url": "https://github.com/heyadam/tango",
+    "sources": [
+      {
+        "label": "Adam Presson 发布",
+        "url": "https://x.com/heyadam/status/2128973118119301403"
+      }
+    ],
+    "note": "需要 macOS 27 或更高版本。适合探索交互原型，也提供 MCP 供 Agent 操作；不支持 Windows 和网页端。",
+    "related": [
+      {
+        "label": "下载",
+        "url": "https://github.com/heyadam/tango/releases/latest"
+      }
+    ]
+  },
+  {
+    "id": "r89",
+    "name": "AI for UI Prompts",
+    "category": "tools",
+    "description": "Emil Kowalski 精选的 17 条界面提示词，覆盖打磨、布局跳动、无障碍、性能与审查，可直接复制",
+    "url": "https://aiforui.dev/prompts",
+    "sources": [
+      {
+        "label": "Emil Kowalski 发布",
+        "url": "https://x.com/emilkowalski/status/2132451577638044081"
+      }
+    ],
+    "note": "提示词为英文，页面公开可读。站内的 AI for UI 课程单独收费，并采用阶段性开放报名。",
+    "related": [
+      {
+        "label": "配套 Skills",
+        "url": "https://aiforui.dev/skills"
+      }
+    ]
+  },
+  {
+    "id": "r90",
+    "name": "Paper",
+    "category": "tools",
+    "description": "画布直接基于 HTML / CSS 的设计工具，组件可与真实代码同步，设计师和 Agent 在同一张画布上工作",
+    "url": "https://paper.design/",
+    "sources": [
+      {
+        "label": "Stephen Haney 发布 Paper 组件",
+        "url": "https://x.com/stephenhaney/status/2132886764851462572"
+      }
+    ],
+    "note": "免费版不限协作者，但 MCP 调用与图像生成有额度；Pro 每位编辑者每月 20 美元，按年付为每月 16 美元。",
+    "related": [
+      {
+        "label": "组件功能介绍",
+        "url": "https://paper.design/blog/components"
+      },
+      {
+        "label": "价格",
+        "url": "https://paper.design/pricing"
+      }
+    ]
+  },
+  {
+    "id": "r91",
+    "name": "DialKit",
+    "category": "tools",
+    "description": "在运行中的页面上加一组旋钮，实时调整圆角、颜色、动效与时间线，再把满意的数值存回代码",
+    "url": "https://www.dialkit.dev/",
+    "sources": [
+      {
+        "label": "Josh Puckett 发布 DialKit 3.0",
+        "url": "https://x.com/joshpuckett/status/2132840248061358099"
+      }
+    ],
+    "note": "支持 React、Vue、Svelte、Solid、Lit 与原生 JavaScript。保存到代码适合开发环境使用，发布前应把面板排除在生产包之外。",
+    "related": [
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/joshpuckett/dialkit"
+      }
+    ]
+  },
+  {
+    "id": "r92",
+    "name": "ruido",
+    "category": "assets",
+    "description": "用代码合成点击、输入、切换和成功等界面音效，无需音频文件，每种音效有三档强度",
+    "url": "https://ruido.ana.sh/",
+    "sources": [
+      {
+        "label": "Ana 发布",
+        "url": "https://x.com/anahoward/status/2133977911044800852"
+      }
+    ],
+    "note": "零依赖，基于 Web Audio，支持 React、Vue、Svelte 与 TypeScript。界面声音应由用户操作触发，并提供关闭方式。",
+    "related": [
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/AnaArsonist/ruido"
+      }
+    ]
+  },
+  {
+    "id": "r93",
+    "name": "Geist Mono Highlight",
+    "category": "assets",
+    "description": "自带语法高亮的彩色等宽字体，不需要 JavaScript，就能给 textarea 里的代码上色，内置 6 套主题",
+    "url": "https://geist-mono-highlight.vercel.app/",
+    "sources": [
+      {
+        "label": "Shu Ding 发布",
+        "url": "https://x.com/shuding/status/2135014212271550877"
+      }
+    ],
+    "note": "实验性项目。高亮由字体内的压缩模型推测，可能把普通单词误认成关键字，不能据此判断代码是否正确。",
+    "related": []
+  },
+  {
+    "id": "r94",
+    "name": "Papero",
+    "category": "tools",
+    "description": "扶正扫描件与书页照片、去除阴影并统一页边距，导出干净的 PDF，适合整理设计档案和旧书参考",
+    "url": "https://papero.dev/",
+    "sources": [
+      {
+        "label": "Josh Puckett 发布",
+        "url": "https://x.com/joshpuckett/status/2135015002923036905"
+      }
+    ],
+    "note": "免费使用，文件留在本机处理，处理引擎开源。",
+    "related": []
+  },
+  {
+    "id": "r95",
+    "name": "Slop Sans",
+    "category": "tools",
+    "description": "一款能识别英文 AI 套话的字体，边写边给陈词滥调画上红色波浪线，适合检查界面文案与落地页",
+    "url": "https://slopsans.context.dev/",
+    "sources": [
+      {
+        "label": "Michael Chomsky 发布",
+        "url": "https://x.com/michael_chomsky/status/2135554079753711864"
+      }
+    ],
+    "note": "只针对英文文案。判断来自规则与蒸馏模型，结果供参考，不能证明文字是否由 AI 生成。再分发时需保留 OFL 与 EcoGPT 署名许可。",
+    "related": [
+      {
+        "label": "GitHub 仓库",
+        "url": "https://github.com/context-dot-dev/slopsans"
+      }
+    ]
+  },
+  {
+    "id": "r96",
+    "name": "Cuvii 界面笔记",
+    "category": "inspiration",
+    "description": "中文界面设计笔记，讲清字号、行高、字距、中英混排与选字体，另有色彩、布局、动效等章节",
+    "url": "https://cuvii.dev/notes/zh/typography/",
+    "sources": [
+      {
+        "label": "Cuvii 发布字体排版一章",
+        "url": "https://x.com/thecuvii/status/2136203006785822774"
+      }
+    ],
+    "note": "可免费阅读，提供中文与英文版。适合按章节对照自己的界面检查，不是组件库。",
+    "related": [
+      {
+        "label": "英文版",
+        "url": "https://cuvii.dev/notes/typography/"
+      }
+    ]
   }
 ];

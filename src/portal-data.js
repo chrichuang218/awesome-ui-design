@@ -1,4 +1,11 @@
 // 编辑信息与原始收录记录分开维护；费用证据与口径见 docs/portal-metadata.md。
+// 需要在卡片和详情中提醒的可用性变化，均为 checkedAt 当日核验。
+export const resourceStatus = {
+  r21: { label: '暂时无法访问', checkedAt: '2026-12-27' },
+  r27: { label: '2027-01-01 停止服务', checkedAt: '2026-12-27' },
+  r39: { label: '暂时无法访问', checkedAt: '2026-12-27' },
+};
+
 export const facets = {
   use: { label: '用途', options: {
     inspiration: '灵感参考', 'ui-design': '界面设计', 'design-system': '设计规范',
@@ -16,7 +23,7 @@ export const facets = {
 };
 
 export const resourceMeta = {
-  r1: { uses: ['inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r4', 'r11'], companions: ['r53', 'r58'] },
+  r1: { uses: ['inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r4', 'r11', 'r80'], companions: ['r53', 'r58'] },
   r2: { uses: ['inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r1', 'r8'], companions: ['r35', 'r34'] },
   r3: { uses: ['inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r6', 'r13'], companions: ['r73', 'r53'] },
   r4: { uses: ['inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r1', 'r11'], companions: ['r59', 'r64'] },
@@ -41,9 +48,9 @@ export const resourceMeta = {
   r23: { uses: ['design-system', 'prompts'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r19'], companions: ['r53', 'r62'] },
   r24: { uses: ['design-system', 'color', 'typography'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r19'], companions: ['r54', 'r35'] },
   r25: { uses: ['review'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r61'], companions: ['r57', 'r53'] },
-  r26: { uses: ['ui-design'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r55'], companions: ['r52', 'r62'] },
-  r27: { uses: ['ui-design', 'inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r3'], companions: ['r35', 'r57'] },
-  r28: { uses: ['motion'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: [], companions: ['r9', 'r69'] },
+  r26: { uses: ['ui-design'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r55', 'r90'], companions: ['r52', 'r62'] },
+  r27: { uses: ['ui-design', 'inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r3', 'r90'], companions: ['r35', 'r57'] },
+  r28: { uses: ['motion'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r86'], companions: ['r9', 'r69'] },
   r29: { uses: ['assets'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: [], companions: ['r39', 'r34'] },
   r30: {
     uses: ['assets'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-09-26',
@@ -63,11 +70,11 @@ export const resourceMeta = {
     licenseNote: 'MIT + Commons Clause；可用于个人和商业网站，但禁止单独出售、再许可或再分发组件本身（含组件包、模板及移植版本）。',
     licenseSource: 'https://github.com/DavidHDev/vue-bits/blob/main/LICENSE.md',
   },
-  r33: { uses: ['color'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r34', 'r79'], companions: ['r35', 'r19'] },
+  r33: { uses: ['color'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r34', 'r79', 'r81'], companions: ['r35', 'r19'] },
   r34: { uses: ['color', 'inspiration'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r33', 'r79'], companions: ['r35', 'r76'] },
   r35: {
     uses: ['typography'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-09-26',
-    priceSource: 'https://github.com/google/fonts', alternatives: [], companions: ['r34', 'r67'],
+    priceSource: 'https://github.com/google/fonts', alternatives: ['r83'], companions: ['r34', 'r67', 'r96'],
     licenseNote: '字体可下载使用；不同字体分别采用 OFL、Apache 或 Ubuntu Font License，修改与分发前查看所选字体目录的许可。',
     licenseSource: 'https://github.com/google/fonts#license',
   },
@@ -96,9 +103,9 @@ export const resourceMeta = {
   r58: { uses: ['ui-design'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r53', 'r59'], companions: ['r5', 'r62'] },
   r59: { uses: ['ui-design', 'motion'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r58'], companions: ['r4', 'r64'] },
   r60: { uses: ['review', 'design-system'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r61', 'r57'], companions: ['r53', 'r19'] },
-  r61: { uses: ['review', 'design-system'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r57', 'r60'], companions: ['r23', 'r1'] },
+  r61: { uses: ['review', 'design-system'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r57', 'r60', 'r87'], companions: ['r23', 'r1'] },
   r62: { uses: ['review'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r57'], companions: ['r53', 'r66'] },
-  r63: { uses: ['motion', 'review'], stacks: ['agnostic', 'react-native'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r64'], companions: ['r9', 'r31'] },
+  r63: { uses: ['motion', 'review'], stacks: ['agnostic', 'react-native'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r64'], companions: ['r9', 'r31', 'r89'] },
   r64: { uses: ['motion'], stacks: ['gsap', 'react', 'vue', 'svelte'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r63'], companions: ['r12', 'r48'] },
   r65: { uses: ['design-system', 'prompts'], stacks: ['agnostic'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r54', 'r56'], companions: ['r19', 'r53'] },
   r66: { uses: ['ui-design', 'components', 'design-system'], stacks: ['react'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r53'], companions: ['r8', 'r62'] },
@@ -107,12 +114,12 @@ export const resourceMeta = {
   r69: { uses: ['learning', 'motion'], stacks: ['react', 'css'], price: 'paid', checkedAt: '2026-09-26', priceSource: 'https://animations.dev/', alternatives: ['r68', 'r70'], companions: ['r63', 'r9'] },
   r70: { uses: ['learning', 'motion'], stacks: ['react'], price: 'paid', checkedAt: '2026-09-26', priceSource: 'https://devouringdetails.com/', alternatives: ['r69', 'r68'], companions: ['r10', 'r63'] },
   r71: { uses: ['color'], stacks: ['css'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r79'], companions: ['r77', 'r62'] },
-  r72: { uses: ['design-system', 'review'], stacks: ['tailwind', 'react', 'vue', 'svelte'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: [], companions: ['r75', 'r62'] },
+  r72: { uses: ['design-system', 'review'], stacks: ['tailwind', 'react', 'vue', 'svelte'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: [], companions: ['r75', 'r62', 'r85'] },
   r73: { uses: ['components', 'motion'], stacks: ['react', 'tailwind'], price: 'freemium', checkedAt: '2026-09-26', priceSource: 'https://magicui.design/', alternatives: ['r31', 'r74'], companions: ['r6', 'r63'] },
   r74: { uses: ['components', 'motion'], stacks: ['react', 'tailwind'], price: 'freemium', checkedAt: '2026-09-26', priceSource: 'https://ui.aceternity.com/', alternatives: ['r31', 'r73'], companions: ['r3', 'r63'] },
   r75: {
     uses: ['components', 'design-system'], stacks: ['tailwind', 'css'], price: 'free', checkedAt: '2026-09-26',
-    priceSource: 'https://daisyui.com/', alternatives: ['r73'], companions: ['r30', 'r72'],
+    priceSource: 'https://daisyui.com/', alternatives: ['r73', 'r85'], companions: ['r30', 'r72'],
     licenseNote: '组件库采用 MIT，分发时保留许可声明；此处免费范围为组件库，不包括网站另售的模板。',
     licenseSource: 'https://github.com/saadeghi/daisyui/blob/master/LICENSE',
   },
@@ -129,6 +136,94 @@ export const resourceMeta = {
   },
   r78: { uses: ['components', 'motion'], stacks: ['agnostic'], price: 'freemium', checkedAt: '2026-09-26', priceSource: 'https://ui-layouts.com/', alternatives: ['r73', 'r74'], companions: ['r79', 'r62'] },
   r79: { uses: ['color', 'assets'], stacks: ['css'], price: 'unknown', checkedAt: '', priceSource: '', alternatives: ['r71', 'r77'], companions: ['r78', 'r62'] },
+  r80: {
+    uses: ['inspiration'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://refto.one/explore', alternatives: ['r1', 'r5', 'r11'], companions: ['r23', 'r87'],
+  },
+  r81: {
+    uses: ['color', 'design-system', 'review'], stacks: ['css', 'tailwind'], price: 'freemium', checkedAt: '2026-12-27',
+    priceSource: 'https://www.pdffields.com/color-palette-generator', alternatives: ['r33', 'r34'], companions: ['r72', 'r62'],
+  },
+  r82: {
+    uses: ['components'], stacks: ['react', 'vue', 'svelte'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/lochie/skullet', alternatives: [], companions: ['r75', 'r62'],
+    licenseNote: 'MIT；分发时保留许可声明。',
+    licenseSource: 'https://github.com/lochie/skullet',
+  },
+  r83: {
+    uses: ['typography', 'assets'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/Nutlope/fontzz', alternatives: ['r35'], companions: ['r96', 'r34'],
+    licenseNote: 'SIL Open Font License 1.1；可商用、修改和嵌入，不能单独出售字体本身。',
+    licenseSource: 'https://github.com/Nutlope/fontzz/blob/main/LICENSE',
+  },
+  r84: {
+    uses: ['learning', 'design-system', 'motion', 'typography'], stacks: ['agnostic'], price: 'freemium', checkedAt: '2026-12-27',
+    priceSource: 'https://interfaces.dev/', alternatives: ['r70', 'r69'], companions: ['r72', 'r63'],
+  },
+  r85: {
+    uses: ['components'], stacks: ['react', 'vue', 'svelte'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/vercel-labs/ui', alternatives: ['r75'], companions: ['r72', 'r66'],
+    licenseNote: 'Apache-2.0；分发时保留许可与变更声明。',
+    licenseSource: 'https://github.com/vercel-labs/ui',
+  },
+  r86: {
+    uses: ['motion'], stacks: ['agnostic'], price: 'freemium', checkedAt: '2026-12-27',
+    priceSource: 'https://animejs.com/animatorkit', alternatives: ['r28'], companions: ['r9', 'r63'],
+    licenseNote: '动画引擎为 MIT；编辑器 @animatorkit/editor 使用单独的许可，使用前查看包内 LICENSE.md。',
+    licenseSource: 'https://github.com/juliangarnier/anime',
+  },
+  r87: {
+    uses: ['inspiration', 'design-system', 'review'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/ibelick/skills', alternatives: ['r61'], companions: ['r80', 'r23'],
+    licenseNote: 'MIT；提取自第三方网站的视觉内容仍受原权利人保护。',
+    licenseSource: 'https://github.com/ibelick/skills',
+  },
+  r88: {
+    uses: ['ui-design', 'motion'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/heyadam/tango', alternatives: ['r90'], companions: ['r9', 'r63'],
+    licenseNote: 'MIT。',
+    licenseSource: 'https://github.com/heyadam/tango',
+  },
+  r89: {
+    uses: ['prompts', 'review'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://aiforui.dev/prompts', alternatives: ['r20'], companions: ['r63', 'r57'],
+  },
+  r90: {
+    uses: ['ui-design', 'design-system'], stacks: ['css'], price: 'freemium', checkedAt: '2026-12-27',
+    priceSource: 'https://paper.design/pricing', alternatives: ['r26', 'r88'], companions: ['r87', 'r91'],
+  },
+  r91: {
+    uses: ['ui-design', 'motion'], stacks: ['react', 'vue', 'svelte', 'css'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/joshpuckett/dialkit', alternatives: ['r86'], companions: ['r63', 'r31'],
+    licenseNote: 'MIT；分发时保留许可声明。',
+    licenseSource: 'https://github.com/joshpuckett/dialkit',
+  },
+  r92: {
+    uses: ['assets'], stacks: ['react', 'vue', 'svelte', 'css'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/AnaArsonist/ruido', alternatives: [], companions: ['r63', 'r82'],
+    licenseNote: 'MIT；分发时保留许可声明。',
+    licenseSource: 'https://github.com/AnaArsonist/ruido/blob/HEAD/LICENSE',
+  },
+  r93: {
+    uses: ['typography'], stacks: ['css'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://geist-mono-highlight.vercel.app/', alternatives: ['r83'], companions: ['r35'],
+    licenseNote: '字体采用 SIL Open Font License；内置的高亮模型另有许可，两份文件都在官网提供。',
+    licenseSource: 'https://geist-mono-highlight.vercel.app/OFL.txt',
+  },
+  r94: {
+    uses: ['image-editing'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://papero.dev/', alternatives: [], companions: ['r39', 'r2'],
+  },
+  r95: {
+    uses: ['review', 'typography'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://github.com/context-dot-dev/slopsans', alternatives: ['r60'], companions: ['r57', 'r62'],
+    licenseNote: '字形基于 Inter（OFL），检测模型沿用 EcoGPT 署名许可，再分发时需同时保留。',
+    licenseSource: 'https://github.com/context-dot-dev/slopsans#credits',
+  },
+  r96: {
+    uses: ['learning', 'typography', 'color'], stacks: ['agnostic'], price: 'free', checkedAt: '2026-12-27',
+    priceSource: 'https://cuvii.dev/notes/zh/typography/', alternatives: ['r67'], companions: ['r35', 'r62'],
+  },
 };
 
 export const collections = [
@@ -167,6 +262,32 @@ export const collections = [
       { id: 'r57', reason: '已有界面需要改进时，先 critique 再 polish；当前主入口为 /impeccable。' },
       { id: 'r62', reason: '实现后审查排版、交互与无障碍，用具体问题清单推动修正。' },
       { id: 'r63', reason: '增加动画前先判断价值，再按需选择实现或审查 Skill。' },
+    ],
+  },
+  {
+    id: 'x-hot-2026-12', title: '近两个月 X 上的热门设计资源',
+    description: '核对 10 月 31 日至 12 月 24 日的原帖后，选出点赞最多、又能马上用起来的八项。',
+    items: [
+      { id: 'r95', reason: '1.2 万赞。写英文文案时换上这款字体，套话会自己冒出红线。只作提醒，不当判决。' },
+      { id: 'r87', reason: '1 万赞、2 万收藏。看到喜欢的界面，先让 extract-taste 拆出配色、字体和组件规律，再开始设计。' },
+      { id: 'r86', reason: '6,753 赞。不想在代码里猜缓动时，把动画放到时间线上调，再写回源码。' },
+      { id: 'r93', reason: '4,426 赞。文档站或表单里要放可编辑代码时，换个字体就有语法高亮。' },
+      { id: 'r85', reason: '3,393 赞。现成组件满足不了需求时，用它的行为积木拼出新控件，键盘操作也一并处理。' },
+      { id: 'r90', reason: '2,731 赞。团队里既有设计师又有 Agent 时，让两边在同一张 HTML 画布上改组件。' },
+      { id: 'r89', reason: '2,659 赞。第一版界面做完后，从 17 条提示词里挑一条继续打磨。' },
+      { id: 'r96', reason: '2,375 赞。少见的中文排版长文，适合对照自己的页面检查字号、行高和混排。' },
+    ],
+  },
+  {
+    id: 'design-with-agents', title: '和 Agent 一起做界面',
+    description: '从找参考、搭组件到微调和检查，六个适合放进 AI 编程流程的工具。',
+    items: [
+      { id: 'r87', reason: '先提取参考的设计语言，给 Agent 看得见的方向，而不是一句“高级一点”。' },
+      { id: 'r90', reason: '在画布上和 Agent 一起改版式，确认后再同步到代码。' },
+      { id: 'r85', reason: '让 Agent 用现成的交互行为拼控件，不必每次重写焦点和键盘逻辑。' },
+      { id: 'r91', reason: '最后 10% 的手感别靠提示词描述，直接拖滑杆调到满意再存回代码。' },
+      { id: 'r89', reason: '用现成提示词让 Agent 检查布局跳动、无障碍和性能。' },
+      { id: 'r72', reason: '把设计系统规则写进 lint，Agent 用错组件或颜色时立即得到提示。' },
     ],
   },
 ];

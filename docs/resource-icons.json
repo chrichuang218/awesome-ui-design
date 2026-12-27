@@ -515,6 +515,147 @@
       "bytes": 17939,
       "sha256": "e72273ea3ce6f191aaeae475d4d5279828e56596ddc6aa5d1435f564aaed9e69",
       "owner": "yg2224"
+    },
+    {
+      "id": "r80",
+      "file": "resource-icons/r80.png",
+      "url": "https://refto.one/apple-touch-icon.png",
+      "kind": "website-icon",
+      "bytes": 3186,
+      "sha256": "2974b4d2e89791a76ce6d7d17cae91d24536d9df78a45697ec506cffbc5ca4da",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r81",
+      "error": "404 https://www.pdffields.com/favicon.ico",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r82",
+      "file": "resource-icons/r82.png",
+      "url": "https://skullet.lochie.me/icon.svg?icon.3a0_yp_b17psv.svg",
+      "kind": "website-icon",
+      "bytes": 2630,
+      "sha256": "d24b5506bdf599b5771a815f1081726b36c67a8d76f188e5639917e010efae47",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r83",
+      "file": "resource-icons/r83.png",
+      "url": "https://fontzz.vercel.app/favicon.svg",
+      "kind": "website-icon",
+      "bytes": 807,
+      "sha256": "f494c541a35e7cd84200a526977cba4b07a727b22808986115b9038a5a3f7c33",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r84",
+      "file": "resource-icons/r84.png",
+      "url": "https://interfaces.dev/apple-icon.png?apple-icon.27wy624miozx9.png",
+      "kind": "website-icon",
+      "bytes": 1687,
+      "sha256": "23fafd41d7e0ad5091fca19a83b737fd1b98d4013cd97dccecaaff220ae4f2e8",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r85",
+      "file": "resource-icons/r85.png",
+      "url": "https://ui-sdk.dev/favicon.ico?favicon.3fpu2ql9ns1a0.ico",
+      "kind": "website-icon",
+      "bytes": 1721,
+      "sha256": "259ca51e709cd6545b71dbb1fdf421f91c9c868d8f390d06a9655182ba373068",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r86",
+      "file": "resource-icons/r86.png",
+      "url": "https://animejs.com/assets/images/favicon.png",
+      "kind": "website-icon",
+      "bytes": 3308,
+      "sha256": "1b113ba34ef7ca335443ed568a0f0a5070fbc655768cbed68c048c428b550554",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r88",
+      "file": "resource-icons/r88.png",
+      "url": "https://github.com/heyadam.png?size=96",
+      "kind": "repository-owner",
+      "bytes": 7108,
+      "sha256": "a41119c651edb7e3b1ab6a43a205a18c57a3a95a2eec67c4b4d3875063760a46",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r89",
+      "file": "resource-icons/r89.png",
+      "url": "https://aiforui.dev/favicon.ico?favicon.2s6wbz4-f5s8p.ico",
+      "kind": "website-icon",
+      "bytes": 3294,
+      "sha256": "8aec78b4f921ee39f2c69472536bbaa3a9047284e1b7d096ade8fdebef4b0211",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r90",
+      "file": "resource-icons/r90.png",
+      "url": "https://paper.design/apple-touch-icon.png",
+      "kind": "website-icon",
+      "bytes": 568,
+      "sha256": "61843ff7bcf5eb38e1cb1285f880c1595c2217757cb55356231094e2bef1398a",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r91",
+      "file": "resource-icons/r91.png",
+      "url": "https://www.dialkit.dev/icon.svg?icon.1-y5red_-t3gj.svg",
+      "kind": "website-icon",
+      "bytes": 1659,
+      "sha256": "a7ad3716fc758d98adae39defb1a2da94ab52257d4e15d55e403dd00d06382e3",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r92",
+      "file": "resource-icons/r92.png",
+      "url": "https://ruido.ana.sh/apple-icon.png?apple-icon.0h8eha5hbn7wm.png",
+      "kind": "website-icon",
+      "bytes": 2083,
+      "sha256": "5c1bd249ecc955b5df8faa2df1f07598c4d5d9792e256d2c12fa154f0485e5b2",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r93",
+      "file": "resource-icons/r93.png",
+      "url": "https://geist-mono-highlight.vercel.app/assets/vercel-logo.svg",
+      "kind": "website-icon",
+      "bytes": 1437,
+      "sha256": "22556bef293fd38c4dfae0b460eee07839b7e8f54dc02c81dc889c985d1720cf",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r94",
+      "file": "resource-icons/r94.png",
+      "url": "https://papero.dev/apple-touch-icon.png",
+      "kind": "website-icon",
+      "bytes": 3210,
+      "sha256": "31dd2ada502e987d50046845923a61efaeae81901f49f62d81b4f964de28343a",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r95",
+      "error": "404 https://slopsans.context.dev/favicon.ico",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r96",
+      "file": "resource-icons/r96.png",
+      "url": "https://cuvii.dev/notes/apple-touch-icon.png",
+      "kind": "website-icon",
+      "bytes": 7867,
+      "sha256": "673ad3c7b517afb3accc944c8cef35bab7fbfa79fb372edfeb8d4d6f48404983",
+      "capturedAt": "2026-12-27"
+    },
+    {
+      "id": "r87",
+      "error": "Owner avatar is a single flat color",
+      "capturedAt": "2026-12-27"
     }
   ]
 }

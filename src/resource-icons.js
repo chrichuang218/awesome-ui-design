@@ -235,5 +235,61 @@ export const resourceIcons = {
   "r66": {
     "file": "resource-icons/r66.jpg",
     "kind": "repository-owner"
+  },
+  "r80": {
+    "file": "resource-icons/r80.png",
+    "kind": "website-icon"
+  },
+  "r82": {
+    "file": "resource-icons/r82.png",
+    "kind": "website-icon"
+  },
+  "r83": {
+    "file": "resource-icons/r83.png",
+    "kind": "website-icon"
+  },
+  "r84": {
+    "file": "resource-icons/r84.png",
+    "kind": "website-icon"
+  },
+  "r85": {
+    "file": "resource-icons/r85.png",
+    "kind": "website-icon"
+  },
+  "r86": {
+    "file": "resource-icons/r86.png",
+    "kind": "website-icon"
+  },
+  "r88": {
+    "file": "resource-icons/r88.png",
+    "kind": "repository-owner"
+  },
+  "r89": {
+    "file": "resource-icons/r89.png",
+    "kind": "website-icon"
+  },
+  "r90": {
+    "file": "resource-icons/r90.png",
+    "kind": "website-icon"
+  },
+  "r91": {
+    "file": "resource-icons/r91.png",
+    "kind": "website-icon"
+  },
+  "r92": {
+    "file": "resource-icons/r92.png",
+    "kind": "website-icon"
+  },
+  "r93": {
+    "file": "resource-icons/r93.png",
+    "kind": "website-icon"
+  },
+  "r94": {
+    "file": "resource-icons/r94.png",
+    "kind": "website-icon"
+  },
+  "r96": {
+    "file": "resource-icons/r96.png",
+    "kind": "website-icon"
   }
 };
